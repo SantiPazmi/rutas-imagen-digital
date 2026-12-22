@@ -1,10 +1,13 @@
 /* Rutas de Imagen Digital: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-id-v15';
+const VERSION = 'rutas-id-v16';
 const ARCHIVOS = [
   "./",
   "./index.html",
   "./entregas.html",
+  "./evaluacion.html",
+  "./assets/logo-ute.png",
+  "./assets/reporte-ute.css",
   "./ruta-01.html",
   "./ruta-02.html",
   "./ruta-03.html",

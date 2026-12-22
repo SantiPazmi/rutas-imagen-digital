@@ -108,6 +108,35 @@ footer{border-top:10px solid var(--ink)}
 @media(max-width:820px){.hero,.cols,.demo,.rules{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:minmax(0,1fr);gap:6px}}
 .tutoria .tut{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--acc);cursor:pointer}
 .tutoria .tut:hover,.tutoria .tut:focus-visible{background:#0b0b0b;color:var(--acc)}
+.solf{display:grid;gap:12px;max-width:520px;margin:12px 0 0;padding:16px;border:2px solid var(--mut)}
+.solf label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.solf input,.solf textarea{width:100%;min-height:48px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--mut);font:inherit;font-size:16px;font-weight:400;box-sizing:border-box}
+.solf textarea{min-height:96px;resize:vertical}
+.solf input:focus,.solf textarea:focus{outline:none;border-color:var(--acc)}
+.sol .abrir{font:inherit;font-weight:800;cursor:pointer}
+.ev-chk{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.ev-chk span{border:2px solid var(--mut);padding:8px 12px;font-weight:800}
+.ev-chk .ev-si{border-color:var(--ok);color:var(--ok)}
+.ev-form{display:grid;gap:12px;max-width:760px;margin:0 0 14px}
+.ev-form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.ev-form input:not([type=radio]),.ev-form textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--soft);color:var(--ink);border:2px solid var(--mut);font:inherit;font-size:16px;font-weight:400;box-sizing:border-box}
+.ev-form input:focus,.ev-form textarea:focus{outline:none;border-color:var(--acc)}
+.ev-bloque{border:2px solid var(--line);padding:14px 16px;margin:0 0 14px}
+.ev-bloque summary{cursor:pointer;font-weight:800;font-size:19px}
+.ev-est{font-weight:700;font-size:14px;color:var(--mut);margin-left:8px}
+.ev-sec{margin:18px 0 4px;color:var(--acc)}
+.ev-it{border:0;border-top:1px solid #333;margin:0;padding:12px 0 4px}
+.ev-it legend{padding:0;margin-bottom:8px;font-size:16px}
+.ev-n{display:inline-block;min-width:28px;color:var(--acc);font-weight:800}
+.ev-niv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ev-niv label{display:flex;align-items:center;gap:6px;font-weight:400;border:2px solid var(--mut);padding:8px 10px;min-height:44px;cursor:pointer}
+.ev-niv label:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.ev-niv input{accent-color:var(--acc);width:18px;height:18px}
+.ev-pts{font-weight:800;margin:8px 0 0}
+.ev-rep-acc{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.subir.off,button.subir:disabled{cursor:default}
+#evRep{background:#fff;margin:18px 0;padding:6px 0}
+#evRep .ev-rep-acc{padding:0 32px 20px}
 .correo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .copiar{min-height:48px;padding:0 16px;background:transparent;color:var(--ink);border:2px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .copiar:hover,.copiar:focus-visible{border-color:var(--acc);color:var(--acc)}
@@ -495,7 +524,7 @@ const BITACORA = {
         criterio: "Pregunta de criterio: ¿qué cambió entre tu V1 y tu V2, y cómo te diste cuenta de que hacía falta?",
         ia: [["Práctica evaluada", "IANP", "Sin IA: demuestras el dominio directo de las herramientas."]],
         moodle: ["Un PDF con original, V1, V2 y la bitácora.", "El PSD con los grupos de ajuste, en una nube, con el enlace en el PDF."],
-        refs: [["Curvas", "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-color-and-tone-with-curves.html", "Ayuda oficial de Photoshop, lectura previa de la guía"], ["Color Management Workflow", "https://support.design.ucla.edu/help/tutorials/print_color_guide.pdf", "UCLA Design Media Arts, referencia de la guía"]],
+        refs: [["Curvas", "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-color-and-tone-with-curves.html", "Ayuda oficial de Photoshop, lectura previa de la guía"], ["Flujos de impresión comercial: RGB y CMYK", "https://helpx.adobe.com/photoshop/desktop/print/prepare-images-for-commercial-printing.html", "Ayuda oficial de Photoshop; reemplaza la guía de UCLA de la guía de estudio, que no responde"]],
         demos: [{ demo: "dominante", txt: "La corrección mueve la imagen de una dominante fría a una versión neutra. Compara cómo cambia el cuadro gris de referencia." }]
       },
       {
@@ -534,7 +563,7 @@ const BITACORA = {
         criterio: "Pregunta de criterio: ¿qué perdiste en el recorte que elegiste, y por qué valió la pena?",
         ia: [["Composición", "IAA", "Puedes usar IA para generar preguntas de contraste sobre composición; la decisión y la edición son tuyas. Declara el uso."]],
         moodle: ["Un PDF con los tres recortes, la alternativa elegida y su justificación.", "Declaración de IA, si la usaste."],
-        refs: [["Herramientas de recorte y encuadre", "https://helpx.adobe.com/photoshop/using/crop-tool.html", "Ayuda oficial de Photoshop, lectura previa de la guía"], ["Design Thinking: Proportion and composition", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=3529&section=4.1.4", "The Open University, OpenLearn, en inglés"]],
+        refs: [["Herramienta Recortar", "https://helpx.adobe.com/photoshop/using/tool-techniques/crop-tool.html", "Ayuda oficial de Photoshop, lectura previa de la guía (el enlace de la guía ya no existe; este es el actual)"], ["Design Thinking: Proportion and composition", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=3529&section=4.1.4", "The Open University, OpenLearn, en inglés"]],
         demos: [{ demo: "encuadre", txt: "Cambia de recorte: la misma imagen en 16:9, 4:5 y 1:1. La cuadrícula de tercios muestra dónde cae el punto de interés en cada uno." }]
       },
       {
@@ -1275,7 +1304,7 @@ BITACORA.semanas.push(
         criterio: "Pregunta de criterio: de todo lo que te señalaron, ¿qué decidiste no cambiar y por qué?",
         ia: [["Revisión", "IAAD", "Puedes usar IA para detectar inconsistencias y recibir retroalimentación; contrástala con los criterios de diseño y la crítica humana, y declara el uso."]],
         moodle: ["Un PDF con la comparación antes y después de la serie y la bitácora de cambios.", "Declaración de IA."],
-        refs: [["Variaciones con composiciones de capas", "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-and-manage-layer-comps.html", "Ayuda oficial de Photoshop, lectura previa de la guía"], ["Jerarquía visual y figura-fondo", "https://disseny-test.uoc.edu/recursos/form-comp/4-1-figura-y-fondo/", "Universitat Oberta de Catalunya, referencia de la guía"]],
+        refs: [["Variaciones con composiciones de capas", "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-and-manage-layer-comps.html", "Ayuda oficial de Photoshop, lectura previa de la guía"], ["Énfasis y dominancia: jerarquía visual", "https://www.open.edu/openlearn/mod/oucontent/view.php?id=3529&section=4.1.6", "The Open University, Design thinking; reemplaza el recurso de la UOC de la guía de estudio, que ya no está en línea"]],
         demos: [{ demo: "coherencia", txt: "Cambia entre antes y después: en la serie sin ajustar, el titular, el color y los márgenes cambian de pieza en pieza; corregida, las tres comparten las mismas reglas." }]
       },
       {
@@ -1552,11 +1581,150 @@ BITACORA.entregas=[
   {u:6,nombre:"Bitácora de retroalimentación · sin nota",url:M+"1923543",rutas:[30],vence:"2027-01-26T23:59"},
   {u:6,nombre:"Nota 3 · Proyecto final y defensa",url:M+"1923564",rutas:[31,32],vence:"2027-02-02T23:59"}];
 BITACORA.moodle={};BITACORA.entregas.forEach((e,i)=>e.rutas.forEach(n=>BITACORA.moodle[n]=i));})();
+/* Solicitudes de tutoría y de entrega atrasada.
+   modo 'correo' (lo publicado): los botones abren un mensaje nuevo en el correo UTE (Outlook web) con el texto listo.
+   modo 'base': formulario corto (nombre y correo UTE; en atrasada también motivo y justificativo).
+                Asignatura, ruta, tipo y tema van solos. Se guarda en Supabase y lo ve la app «Rutas docente».
+                NO publicar en modo 'base' hasta que Supabase esté conectado: sin base, la solicitud no llega a ningún lado.
+   Para encender: modo:'base', activo:true, url y anonKey del proyecto; subir la versión del service worker y publicar. */
+BITACORA.solicitudes = {
+  modo: 'correo',
+  activo: false,
+  url: '',        // ej.: https://xxxxxxxx.supabase.co
+  anonKey: '',    // clave pública "anon" (nunca la service_role)
+  asignatura: 'imagen-digital',  // id de la asignatura en la tabla compartida
+  prueba: false   // true marca todas las filas con es_prueba (también ?prueba=1 en la dirección)
+};
+/* Rúbricas formativas de Imagen Digital, tomadas tal cual del archivo del canal de rúbricas (se generan desde el xlsx). */
+BITACORA.rubricas = {"fuente": "Rubricas_Formativas_Imagen_Digital.xlsx (canal de rúbricas)", "escala": [[3, "Competencia adquirida", "se observa de forma consistente y autónoma"], [2, "En proceso avanzado", "se observa generalmente"], [1, "En proceso inicial", "se observa parcialmente"], [0, "Competencia no adquirida", "aún no se evidencia"]], "ponderacion": {"hetero": {"peso": 0.6, "max": 57, "nota_max": 6}, "auto": {"peso": 0.2, "max": 42, "nota_max": 2}, "co": {"peso": 0.2, "max": 36, "nota_max": 2}}, "nota_total_max": 10, "formula": "nota = puntaje * nota_max / max; total = suma de las tres notas (sobre 10), como en la hoja PROMEDIOS", "auto": {"titulo": "Autoevaluación individual", "instruccion": "Marca el nivel que mejor te describe en cada aspecto.", "secciones": [{"titulo": "DISCIPLINA", "items": [{"id": "a1", "n": 1, "texto": "Soy puntual."}, {"id": "a2", "n": 2, "texto": "Mantengo mi espacio de trabajo ordenado."}, {"id": "a3", "n": 3, "texto": "Destino el espacio adecuado para mi aprendizaje."}, {"id": "a4", "n": 4, "texto": "Cumplo con los tiempos y plazos establecidos para la entrega de trabajos."}]}, {"titulo": "RELACIÓN CON COMPAÑEROS", "items": [{"id": "a5", "n": 5, "texto": "Participo activamente en el trabajo colaborativo"}]}, {"titulo": "ATENCIÓN A CLASES", "items": [{"id": "a6", "n": 6, "texto": "Presto la debida atención a clases cuando el docente o un compañero exponen algún tema."}]}, {"titulo": "INTERÉS EN CLASES", "items": [{"id": "a7", "n": 7, "texto": "Termino a tiempo las actividades asignadas en la clase."}, {"id": "a8", "n": 8, "texto": "Organizo y entrego los trabajos de acuerdo con los parámetros solicitados por el docente."}, {"id": "a9", "n": 9, "texto": "Realizo preguntas acerca de temas que no comprendo."}]}, {"titulo": "PARTICIPACIÓN EN CLASE", "items": [{"id": "a10", "n": 10, "texto": "Busco información adicional a la que el docente me proporciona."}, {"id": "a11", "n": 11, "texto": "Aporto con información adicional en clase cuando el docente o mis compañeros exponen un tema."}]}, {"titulo": "TUTORÍAS", "items": [{"id": "a12", "n": 12, "texto": "Solicito tutorías sobre temas no comprendidos en clase"}, {"id": "a13", "n": 13, "texto": "Asisto a las tutorías convocadas o autoconvocadas."}, {"id": "a14", "n": 14, "texto": "Llevo material complementario para las tutorías."}]}], "observaciones_por_item": true}, "co": {"titulo": "Rúbrica de coevaluación", "instruccion": "Marca el nivel que mejor describa lo observado. Basa tu valoración en acciones y evidencias, no en rasgos personales. Esta coevaluación aporta el 20 % de la nota de evaluación formativa.", "trabajo": "Proyecto integrador (FAU Experience)", "secciones": [{"titulo": "A. Criterios generales: desempeño y comportamiento observable en clase", "items": [{"criterio": "Participación", "texto": "Aporta ideas pertinentes y se involucra en las actividades.", "id": "c1", "n": 1}, {"criterio": "Responsabilidad", "texto": "Cumple acuerdos y tareas asumidas dentro del tiempo previsto.", "id": "c2", "n": 2}, {"criterio": "Escucha y respeto", "texto": "Escucha y ofrece comentarios respetuosos, específicos y útiles.", "id": "c3", "n": 3}, {"criterio": "Colaboración", "texto": "Comparte recursos, respeta roles y facilita el trabajo del equipo.", "id": "c4", "n": 4}, {"criterio": "Enfoque y apoyo", "texto": "Mantiene el foco y pide u ofrece ayuda de manera oportuna.", "id": "c5", "n": 5}, {"criterio": "Cuidado y responsabilidad digital", "texto": "Cuida equipos, archivos y espacio; respeta acuerdos de autoría y uso de IA.", "id": "c6", "n": 6}]}, {"titulo": "B. Criterios específicos: producto final de Imagen Digital (proyecto integrador)", "items": [{"criterio": "Respuesta a la consigna", "texto": "El resultado responde al brief y su intención visual se reconoce: una idea clara expresada en una imagen.", "id": "c7", "n": 7}, {"criterio": "Encuadre y composición", "texto": "La organización visual y el recorte dirigen la atención y apoyan el mensaje.", "id": "c8", "n": 8}, {"criterio": "Dominio técnico", "texto": "Usa con control y precisión las herramientas trabajadas: corrección, capas, máscaras y composición, con un flujo no destructivo.", "id": "c9", "n": 9}, {"criterio": "Calidad de imagen", "texto": "Conserva detalle y evita artefactos o pérdidas tonales que distraen; la resolución y el formato se ajustan a la salida.", "id": "c10", "n": 10}, {"criterio": "Comunicación visual e imagen-tipografía", "texto": "Luz, color y contraste contribuyen al sentido buscado; cuando hay texto, imagen y tipografía forman un sistema legible y coherente.", "id": "c11", "n": 11}, {"criterio": "Entrega y sustentación", "texto": "Entrega los archivos solicitados ordenados y explica sus decisiones con evidencias del trabajo; declara el uso de IA según el nivel indicado en el sílabo.", "id": "c12", "n": 12}]}], "evidencia_por_item": true, "evidencia_general": "Evidencia concreta que sustenta mi valoración:", "preguntas": [{"id": "fortaleza", "texto": "Fortaleza del trabajo que conviene mantener:"}, {"id": "sugerencia", "texto": "Sugerencia específica para mejorar el trabajo:"}], "pregunta_evaluado": {"id": "respuesta_evaluado", "texto": "Respuesta del/de la evaluado/a: ¿qué sugerencia pondré en práctica?"}}, "hetero": {"titulo": "Heteroevaluación", "instruccion": "La realiza el docente: marca el nivel observado en cada aspecto.", "secciones": [{"titulo": "ACTITUDES BÁSICAS", "items": [{"id": "h1", "n": 1, "texto": "Mantiene el entorno ordenado como parte fundamental de la seguridad y la higiene en clase, asegurando un espacio propicio para el aprendizaje."}, {"id": "h2", "n": 2, "texto": "Ordena y cuida con responsabilidad los materiales del aula, demostrando respeto por los recursos y facilitando su uso para todos."}, {"id": "h3", "n": 3, "texto": "Cumple con los tiempos y plazos establecidos para la entrega de trabajos."}]}, {"titulo": "ACTITUDES FRENTE AL APRENDIZAJE", "items": [{"id": "h4", "n": 4, "texto": "Muestra interés genuino y participación activa en la actividad propuesta, evidenciando motivación por el tema."}, {"id": "h5", "n": 5, "texto": "Plantea sus dudas de manera clara, coherente y respetuosa, fomentando un ambiente de diálogo constructivo."}, {"id": "h6", "n": 6, "texto": "Realiza aportes significativos al debate, contribuyendo con ideas relevantes y fundamentadas."}, {"id": "h7", "n": 7, "texto": "Escucha con atención y respeto a sus compañeros, valorando sus opiniones y promoviendo la comunicación efectiva."}, {"id": "h8", "n": 8, "texto": "Se evidencia preparación conceptual para el debate, demostrando conocimiento previo y comprensión del tema."}, {"id": "h9", "n": 9, "texto": "Hace buen uso de los elementos empleados en clase, como recursos audiovisuales o materiales de apoyo, para enriquecer su participación."}]}, {"titulo": "ACTITUDES DE RESPETO Y COLABORACIÓN", "items": [{"id": "h10", "n": 10, "texto": "Cumple los acuerdos propuestos para el desarrollo de la actividad, mostrando compromiso y responsabilidad grupal."}, {"id": "h11", "n": 11, "texto": "Respeta y complementa las opiniones de sus compañeros, promoviendo un ambiente de respeto y colaboración."}, {"id": "h12", "n": 12, "texto": "Presenta sus opiniones de manera clara y ordenada, facilitando la comprensión y el diálogo durante el debate."}]}, {"titulo": "INTERÉS EN CLASES", "items": [{"id": "h13", "n": 13, "texto": "Termina a tiempo las actividades asignadas en la clase."}, {"id": "h14", "n": 14, "texto": "Organiza y entrega los trabajos de acuerdo a los parámetros solicitados por el docente."}, {"id": "h15", "n": 15, "texto": "Realiza preguntas acerca de temas que no comprende."}]}, {"titulo": "PARTICIPACIÓN EN CLASE", "items": [{"id": "h16", "n": 16, "texto": "Busca información adicional a la que le proporciona el docente."}, {"id": "h17", "n": 17, "texto": "Aporta con información adicional en clase cuando el docente o los compañeros exponen un tema."}]}, {"titulo": "TUTORÍAS", "items": [{"id": "h18", "n": 18, "texto": "Solicita tutorías sobre temas no comprendidos en clase."}, {"id": "h19", "n": 19, "texto": "Asiste a las Tutorías autoconvocadas o convocadas por el docente."}]}], "observaciones_por_item": true}, "periodos": [{"id": "nota1", "nombre": "Nota 1", "rutas": [15, 16], "semana": 8}]};
 
 BITACORA.app={modo:'ruta',n:9};
 
 </script>
 <script>
+/* Evaluación formativa (auto, co y hetero) con las rúbricas de BITACORA.rubricas.
+   Hoy guarda en el teléfono (localStorage). La heteroevaluación la registra el docente en la app «Rutas docente»
+   y llega por la base de datos cuando esté conectada. Expone EVAL.html() y EVAL.wire() para engine.js. */
+var EVAL = (function () {
+  const B = BITACORA, R = B.rubricas; if (!R) return null;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const PER = (B.app && B.app.periodo && R.periodos.find(p => p.id === B.app.periodo)) || R.periodos[0];
+  const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} } };
+  const K = t => `rid-eval-${PER.id}-${t}`, KD = 'rid-datos';
+  const items = t => R[t].secciones.flatMap(s => s.items);
+  const nota = (t, p) => Math.round(p * R.ponderacion[t].nota_max / R.ponderacion[t].max * 100) / 100;
+  const ESC = R.escala;
+  const fechaTxt = iso => new Date(iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Guayaquil' });
+  const radios = (t, it) => `<fieldset class="ev-it"><legend><span class="ev-n">${esc(it.n)}</span>${it.criterio ? `<b>${esc(it.criterio)}.</b> ` : ''}${esc(it.texto)}</legend><div class="ev-niv">${ESC.map(e => `<label><input type="radio" name="${esc(it.id)}" value="${e[0]}" required><span><b>${e[0]}</b> ${esc(e[1])}</span></label>`).join('')}</div><input class="ev-obs" name="obs_${esc(it.id)}" maxlength="300" placeholder="${t === 'co' ? 'Evidencia / comentario breve' : 'Observaciones'} (opcional)"></fieldset>`;
+  const secciones = t => R[t].secciones.map(s => `<h3 class="ev-sec">${esc(s.titulo)}</h3>${s.items.map(it => radios(t, it)).join('')}`).join('');
+  const escalaTxt = ESC.map(e => `${e[0]} = ${e[1]}`).join(' · ');
+  function html() {
+    const pz = R.ponderacion;
+    return `<section class="band cls" id="evaluacion"><div class="wrap">
+<p class="note" style="margin-bottom:14px"><a href="index.html">← Volver al índice</a></p>
+<h2>Evaluación formativa · ${esc(PER.nombre)}</h2>
+<p class="note" style="max-width:72ch">Semana ${esc(PER.semana)} (rutas ${PER.rutas.join(' y ')}). Son las rúbricas del docente: la heteroevaluación vale ${pz.hetero.nota_max} puntos, la autoevaluación ${pz.auto.nota_max} y la coevaluación ${pz.co.nota_max}, sobre ${R.nota_total_max}. Escala: ${esc(escalaTxt)}.</p>
+<div class="ev-chk" id="evChk" aria-live="polite"></div>
+<form class="ev-form" id="evDatos" autocomplete="on"><h3 style="margin:0">Tus datos</h3>
+<label>APELLIDOS Y NOMBRES<input name="nombre" required minlength="3" maxlength="120" autocomplete="name" autocapitalize="characters"></label>
+<label>Correo institucional<input name="correo" type="email" required maxlength="120" autocomplete="email" placeholder="usuario@ute.edu.ec"></label></form>
+<details class="ev-bloque" id="evAutoBox"><summary>1. Autoevaluación <span class="ev-est" id="evAutoEst"></span></summary>
+<form class="ev-form" id="evAuto"><p class="note">${esc(R.auto.instruccion)}</p>${secciones('auto')}
+<p class="ev-pts" id="evAutoPts"></p><button type="submit" class="subir">Guardar autoevaluación</button><p class="note ev-msg" id="evAutoMsg"></p></form></details>
+<details class="ev-bloque" id="evCoBox"><summary>2. Coevaluación a un compañero o compañera <span class="ev-est" id="evCoEst"></span></summary>
+<form class="ev-form" id="evCo"><p class="note">${esc(R.co.instruccion)}</p>
+<label>Apellidos y nombres de quien evalúas<input name="evaluado" required minlength="3" maxlength="120" autocapitalize="characters"></label>
+<label>Su correo institucional<input name="evaluado_correo" type="email" required maxlength="120" placeholder="usuario@ute.edu.ec"></label>
+<label>Trabajo<input name="trabajo" maxlength="160" value="${esc(R.co.trabajo)}"></label>
+${secciones('co')}
+<label>${esc(R.co.evidencia_general)}<textarea name="evidencia" rows="2" maxlength="600"></textarea></label>
+${R.co.preguntas.map(q => `<label>${esc(q.texto)}<textarea name="${esc(q.id)}" rows="2" maxlength="600"></textarea></label>`).join('')}
+<p class="ev-pts" id="evCoPts"></p><button type="submit" class="subir">Guardar coevaluación</button><p class="note ev-msg" id="evCoMsg"></p></form></details>
+<div class="ev-bloque ev-het"><p style="margin:0"><b>3. Heteroevaluación</b> <span class="ev-est" id="evHetEst"></span></p><p class="note" style="margin:6px 0 0">La hace el profesor con su rúbrica de ${items('hetero').length} aspectos. Cuando la registre, aparecerá aquí.</p></div>
+<div class="ev-rep-acc"><button type="button" class="subir" id="evParcial">Ver reporte de auto y coevaluación</button><button type="button" class="subir off" id="evFinal" disabled>Reporte final (falta la heteroevaluación)</button>
+<p class="note" style="margin:8px 0 0">El reporte final, con la nota sobre ${R.nota_total_max}, necesita las tres evaluaciones: tu autoevaluación, la coevaluación y la heteroevaluación del profesor.</p></div>
+<div id="evRep" hidden></div>
+</div></section>\n`;
+  }
+  const $ = id => document.getElementById(id);
+  const leeForm = (f, t) => { const r = {}, o = {}; items(t).forEach(it => { const x = f.elements[it.id]; const v = x && (x.value !== undefined ? x.value : ''); if (v !== '' && v != null) r[it.id] = +v; const ob = f.elements['obs_' + it.id]; if (ob && ob.value.trim()) o[it.id] = ob.value.trim() }); return { r, o } };
+  const suma = r => Object.values(r).reduce((a, b) => a + b, 0);
+  const estado = () => ({ auto: LS.get(K('auto')), co: LS.get(K('co')), het: LS.get(K('hetero')), coRecibida: LS.get(K('co-recibida')) });
+  function pintaChk() {
+    const s = estado(), m = (ok, t) => `<span class="${ok ? 'ev-si' : 'ev-no'}">${ok ? '✓' : '○'} ${t}</span>`;
+    $('evChk').innerHTML = m(s.auto, 'Autoevaluación') + m(s.co, 'Coevaluación') + m(s.het, 'Heteroevaluación');
+    $('evAutoEst').textContent = s.auto ? `✓ guardada · ${s.auto.puntaje}/${R.ponderacion.auto.max}` : 'pendiente';
+    $('evCoEst').textContent = s.co ? `✓ guardada · a ${s.co.evaluado_nombre}` : 'pendiente';
+    $('evHetEst').textContent = s.het ? `✓ registrada · ${s.het.puntaje}/${R.ponderacion.hetero.max}` : 'pendiente: la registra el profesor';
+    const p = $('evParcial'), f = $('evFinal');
+    p.disabled = !(s.auto && s.co); p.classList.toggle('off', p.disabled);
+    f.disabled = !(s.auto && s.co && s.het); f.classList.toggle('off', f.disabled); f.textContent = f.disabled ? 'Reporte final (falta la heteroevaluación)' : 'Ver reporte final';
+  }
+  function pts(t) {
+    const f = $(t === 'auto' ? 'evAuto' : 'evCo'), { r } = leeForm(f, t), n = items(t).length, k = Object.keys(r).length, max = R.ponderacion[t].max;
+    let txt = `${k} de ${n} aspectos marcados · puntaje ${suma(r)} de ${max} · nota ${nota(t, suma(r)).toFixed(2)} de ${R.ponderacion[t].nota_max}`;
+    if (t === 'co') { const a = R.co.secciones[0].items.reduce((x, it) => x + (r[it.id] || 0), 0); txt = `Subtotal A: ${a} · subtotal B: ${suma(r) - a} · ` + txt }
+    $(t === 'auto' ? 'evAutoPts' : 'evCoPts').textContent = txt;
+  }
+  function datos() { const f = $('evDatos'); return { nombre: f.elements.nombre.value.trim().replace(/\s+/g, ' '), correo: f.elements.correo.value.trim().toLowerCase() } }
+  function guarda(t, f) {
+    const d = datos(), msg = $(t === 'auto' ? 'evAutoMsg' : 'evCoMsg');
+    if (d.nombre.length < 3 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) { msg.textContent = 'Primero escribe tus apellidos y nombres y tu correo institucional, arriba.'; $('evDatos').elements.nombre.focus && $('evDatos').elements.nombre.focus(); return null }
+    const { r, o } = leeForm(f, t);
+    if (Object.keys(r).length < items(t).length) { msg.textContent = 'Marca un nivel en todos los aspectos.'; return null }
+    LS.set(KD, Object.assign(LS.get(KD) || {}, d));
+    const reg = { asignatura: (B.solicitudes && B.solicitudes.asignatura) || 'imagen-digital', periodo: PER.id, tipo: t, evaluador_nombre: d.nombre, evaluador_correo: d.correo,
+      evaluado_nombre: t === 'auto' ? d.nombre : f.elements.evaluado.value.trim().replace(/\s+/g, ' '), evaluado_correo: t === 'auto' ? d.correo : f.elements.evaluado_correo.value.trim().toLowerCase(),
+      respuestas: r, comentarios: o, puntaje: suma(r), maximo: R.ponderacion[t].max, nota: nota(t, suma(r)), fecha: new Date().toISOString() };
+    if (t === 'co') { reg.trabajo = f.elements.trabajo.value.trim(); ['evidencia'].concat(R.co.preguntas.map(q => q.id)).forEach(k => { const v = f.elements[k].value.trim(); if (v) reg.comentarios[k] = v }) }
+    LS.set(K(t), reg); msg.textContent = `Guardada: ${reg.puntaje} de ${reg.maximo} (nota ${reg.nota.toFixed(2)} de ${R.ponderacion[t].nota_max}).`; pintaChk(); return reg;
+  }
+  function rellena(t, f) {
+    const g = LS.get(K(t)); if (!g) return;
+    Object.entries(g.respuestas).forEach(([id, v]) => { const el = f.querySelector && f.querySelector(`input[name="${id}"][value="${v}"]`); if (el) el.checked = true });
+    Object.entries(g.comentarios || {}).forEach(([id, v]) => { const el = f.elements['obs_' + id] || f.elements[id]; if (el) el.value = v });
+    if (t === 'co') { f.elements.evaluado.value = g.evaluado_nombre; f.elements.evaluado_correo.value = g.evaluado_correo; if (g.trabajo) f.elements.trabajo.value = g.trabajo }
+  }
+  const nivelTxt = v => { const e = ESC.find(x => x[0] === v); return e ? `${e[0]} · ${e[1]}` : '–' };
+  const tablaRub = (t, g) => R[t].secciones.map(s => `<h2>${esc(s.titulo)}</h2><table><thead><tr><th class="n">N.º</th><th>Aspecto</th><th>Nivel</th><th>${t === 'co' ? 'Evidencia' : 'Observaciones'}</th></tr></thead><tbody>${s.items.map(it => `<tr><td class="n">${esc(it.n)}</td><td>${it.criterio ? `<b>${esc(it.criterio)}.</b> ` : ''}${esc(it.texto)}</td><td>${esc(nivelTxt(g.respuestas[it.id]))}</td><td>${esc((g.comentarios || {})[it.id] || '')}</td></tr>`).join('')}</tbody></table>`).join('');
+  function reporte(final) {
+    const s = estado(), d = LS.get(KD) || {}, pz = R.ponderacion, M = B.materia || {};
+    const fila = (nom, t, g, txt) => `<tr><td>${nom}</td><td class="n">${Math.round(pz[t].peso * 100)} %</td><td class="n">${g ? `${g.puntaje} / ${pz[t].max}` : '–'}</td><td class="n">${txt}</td></tr>`;
+    const cr = s.coRecibida; const total = final && cr ? Math.round((s.auto.nota + cr.nota + s.het.nota) * 100) / 100 : null;
+    return `<div class="rep-ute" id="repUte">
+<div class="rep-cab"><img class="rep-logo" src="assets/logo-ute.png" alt="Universidad UTE"><div><p class="rep-inst">Universidad UTE · Diseño Gráfico</p><p class="rep-sub">Facultad de Arquitectura y Urbanismo · Carrera de Diseño Gráfico</p><p class="rep-sub">Diseño de Imagen Asistido por Computadora (Imagen Digital) · BASI00012 · Periodo 2026-2 · Docente: Mg. Santiago Pazmiño</p></div></div>
+<div class="rep-franja"></div>
+<h1>${final ? 'Reporte de evaluación formativa' : 'Reporte parcial: autoevaluación y coevaluación'} · ${esc(PER.nombre)}</h1>
+<table class="rep-datos"><tbody><tr><td>Estudiante</td><td>${esc(d.nombre || s.auto.evaluador_nombre)}</td></tr><tr><td>Correo</td><td>${esc(d.correo || s.auto.evaluador_correo)}</td></tr><tr><td>Periodo de evaluación</td><td>${esc(PER.nombre)} · semana ${esc(PER.semana)}</td></tr><tr><td>Fecha del reporte</td><td>${esc(fechaTxt(new Date().toISOString()))}</td></tr></tbody></table>
+<h2>Resumen</h2><table><thead><tr><th>Rúbrica</th><th class="n">Ponderación</th><th class="n">Puntaje</th><th class="n">Nota</th></tr></thead><tbody>
+${fila('Heteroevaluación (profesor)', 'hetero', s.het, s.het ? `${s.het.nota.toFixed(2)} / ${pz.hetero.nota_max}` : '<span class="rep-pend">Pendiente</span>')}
+${fila('Autoevaluación', 'auto', s.auto, `${s.auto.nota.toFixed(2)} / ${pz.auto.nota_max}`)}
+${final && cr ? fila('Coevaluación recibida (promedio)', 'co', cr, `${cr.nota.toFixed(2)} / ${pz.co.nota_max}`) : final ? `<tr><td>Coevaluación recibida</td><td class="n">${Math.round(pz.co.peso * 100)} %</td><td class="n">–</td><td class="n"><span class="rep-pend">Pendiente</span></td></tr>` : `<tr><td>Coevaluación</td><td class="n">${Math.round(pz.co.peso * 100)} %</td><td class="n" colspan="2"><span class="rep-ok">✓ Realizada</span> a ${esc(s.co.evaluado_nombre)} (${s.co.puntaje} / ${pz.co.max})</td></tr>`}
+<tr class="rep-total"><td>Total evaluación formativa</td><td class="n">100 %</td><td class="n"></td><td class="n">${total != null ? `${total.toFixed(2)} / ${R.nota_total_max}` : 'Pendiente'}</td></tr></tbody></table>
+<p class="rep-escala">Escala: ${esc(escalaTxt)}</p>
+${final ? '' : `<p class="rep-nota">Este reporte es parcial. La nota total sobre ${R.nota_total_max} necesita la heteroevaluación del profesor y las coevaluaciones que recibes de tus compañeros.</p>`}
+<h2>Autoevaluación · ${s.auto.puntaje} de ${pz.auto.max}</h2>${tablaRub('auto', s.auto)}
+<h2>Coevaluación realizada a ${esc(s.co.evaluado_nombre)} · ${s.co.puntaje} de ${pz.co.max}</h2><p class="rep-nota">Trabajo: ${esc(s.co.trabajo || R.co.trabajo)}</p>${tablaRub('co', s.co)}
+${R.co.preguntas.concat([{ id: 'evidencia', texto: R.co.evidencia_general }]).filter(q => (s.co.comentarios || {})[q.id]).map(q => `<p class="rep-nota"><b>${esc(q.texto)}</b> ${esc(s.co.comentarios[q.id])}</p>`).join('')}
+${final ? `<h2>Heteroevaluación · ${s.het.puntaje} de ${pz.hetero.max}</h2>${tablaRub('hetero', s.het)}` : ''}
+<div class="rep-pie"><span>Universidad UTE · Facultad de Arquitectura y Urbanismo · Carrera de Diseño Gráfico</span><span>Rúbricas formativas · Imagen Digital · 2026-2</span></div>
+</div>
+<div class="ev-rep-acc"><button type="button" class="subir" id="evPrint">Imprimir o guardar en PDF</button><button type="button" class="copiar" id="evCerrar">Cerrar el reporte</button></div>`;
+  }
+  function abreRep(final) { const c = $('evRep'); c.innerHTML = reporte(final); c.hidden = false; c.scrollIntoView && c.scrollIntoView({ behavior: 'smooth' }) }
+  function wire() {
+    if (!$('evAuto')) return;
+    const d = LS.get(KD) || {}, fd = $('evDatos'); if (d.nombre) fd.elements.nombre.value = d.nombre; if (d.correo) fd.elements.correo.value = d.correo;
+    fd.addEventListener('change', () => { const x = datos(); if (x.nombre.length >= 3) LS.set(KD, Object.assign(LS.get(KD) || {}, x)) });
+    [['auto', 'evAuto'], ['co', 'evCo']].forEach(([t, id]) => { const f = $(id); rellena(t, f); pts(t); f.addEventListener('change', () => pts(t)); f.addEventListener('submit', e => { e.preventDefault(); guarda(t, f) }) });
+    $('evParcial').addEventListener('click', () => abreRep(false));
+    $('evFinal').addEventListener('click', () => abreRep(true));
+    $('evRep').addEventListener('click', e => { const t = e.target; if (t.id === 'evPrint') { document.body.classList.add('rep-imprimir'); window.print(); setTimeout(() => document.body.classList.remove('rep-imprimir'), 500) } if (t.id === 'evCerrar') { $('evRep').hidden = true; $('evRep').innerHTML = '' } });
+    pintaChk();
+  }
+  return { html, wire, periodo: PER, _test: { guarda, reporte, estado, nota, items, K } };
+})();
+
 {
 const B=BITACORA;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1574,7 +1742,7 @@ $('heroCap').textContent=HM.pie_hero;
 const all=B.semanas.flatMap(s=>s.clases);
 const APP=B.app||null;const pad=n=>String(n).padStart(2,'0');
 const rutaHref=n=>APP?`ruta-${pad(n)}.html`:'#sesion-'+n;
-const isEnt=!!(APP&&APP.modo==='entregas');const idxHref=(h='portada')=>APP&&APP.modo!=='indice'?'index.html'+(h==='portada'?'':'#'+h):'#'+h;
+const isEnt=!!(APP&&APP.modo==='entregas');const isEval=!!(APP&&APP.modo==='evaluacion'&&typeof EVAL!=='undefined'&&EVAL);const idxHref=(h='portada')=>APP&&APP.modo!=='indice'?'index.html'+(h==='portada'?'':'#'+h):'#'+h;
 const vis=APP?(APP.modo==='ruta'?all.filter(c=>c.sesion===APP.n):[]):all;
 const F=(APP&&B.fechas)||{};const HOY=new Date(Date.now()-5*36e5).toISOString().slice(0,10);
 const abreDe=n=>F[n-2]||null;const cerrada=n=>!!abreDe(n)&&HOY<abreDe(n);const dada=n=>!!F[n]&&F[n]<HOY;
@@ -1593,10 +1761,10 @@ const rutasTxt=r=>r.length===1?'Ruta '+r[0]:r.length===2?`Rutas ${r[0]} y ${r[1]
 const entProx=()=>ENT.find(e=>entEstado(e)!=='cerrada');
 const entBloque=()=>{if(!ENT.length)return '';const p=entProx(),st=p&&entEstado(p),abiertas=ENT.filter(e=>entEstado(e)==='abierta').length;
 return `<section class="band cls" id="entregas"><div class="wrap"><h2>Entregas</h2><a class="card" href="entregas.html" style="grid-template-columns:minmax(0,1fr);margin-top:14px"><div><h3>Las ${ENT.length} tareas de Moodle, por unidad</h3><p class="note" style="margin-bottom:6px">${abiertas?`${abiertas===1?'Una entrega abierta':abiertas+' entregas abiertas'} ahora. `:''}${p?`Próxima: ${esc(p.nombre)} · Entrega: ${esc(venceTxt(p))}${st==='antes'?` · se habilita el ${esc(diaTxt(entIni(p)))}`:''}.`:'Todas las entregas ya cerraron.'}</p><span class="go">Ver las entregas →</span></div></a></div></section>\n`};
-const entregasHTML=()=>!ENT.length?'':`<section class="band cls" id="entregas"><div class="wrap"><p class="note" style="margin-bottom:14px"><a href="${idxHref()}">← Volver al índice</a></p><h2>Entregas</h2><p class="note" style="max-width:70ch">Aquí están todas las tareas de Moodle, por unidad. Cada una se habilita el día de la clase de su primera ruta y se cierra a las 23:59 de su fecha de entrega. Las fechas pueden flexibilizarse en clase. El botón también está dentro de cada ruta, en «Se entrega en Moodle».</p>${B.unidades.map(u=>{const es=ENT.filter(e=>e.u===u.n);return es.length?`<h3 style="margin:22px 0 8px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><div class="entregas">${es.map(e=>`<div class="entrega${entEstado(e)==='abierta'?'':' off'}"><h4>${esc(e.nombre)}</h4><p class="note" style="margin:0">${esc(rutasTxt(e.rutas))}</p><div>${entBoton(e)}${entEstado(e)==='cerrada'?atrHTML(e):''}</div></div>`).join('')}</div>`:''}).join('')}</div></section>\n`;
+const entregasHTML=()=>!ENT.length?'':`<section class="band cls" id="entregas"><div class="wrap"><p class="note" style="margin-bottom:14px"><a href="${idxHref()}">← Volver al índice</a></p><h2>Entregas</h2><p class="note" style="max-width:70ch">Aquí están todas las tareas de Moodle, por unidad. Cada una se habilita el día de la clase de su primera ruta y se cierra a las 23:59 de su fecha de entrega. Las fechas pueden flexibilizarse en clase. El botón también está dentro de cada ruta, en «Se entrega en Moodle».</p>${atrNota()}${B.unidades.map(u=>{const es=ENT.filter(e=>e.u===u.n);return es.length?`<h3 style="margin:22px 0 8px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><div class="entregas">${es.map(e=>`<div class="entrega${entEstado(e)==='abierta'?'':' off'}"><h4>${esc(e.nombre)}</h4><p class="note" style="margin:0">${esc(rutasTxt(e.rutas))}</p><div>${entBoton(e)}${entEstado(e)==='cerrada'?atrHTML(e):''}</div></div>`).join('')}</div>`:''}).join('')}</div></section>\n`;
 const REPASO=n=>`<span class="dada" style="font-size:16px">Ya dada en clase</span> <a class="repasar" style="font-size:16px" href="${rutaHref(n)}">Quiero repasar →</a>`;
 const ids=new Set(all.map(c=>c.sesion));
-$('nav').innerHTML=(isEnt?[[idxHref(),'Índice'],['#portada','Entregas'],[idxHref('atajos'),B.atajos.titulo]]:APP&&APP.modo==='ruta'?[[idxHref(),'Índice'],...vis.map(c=>['#'+c.id,`Ruta ${c.sesion} · ${c.titulo}`]),[idxHref('atajos'),B.atajos.titulo]]:[['#portada','Índice'],...all.map(c=>[rutaHref(c.sesion),`Ruta ${c.sesion}`,cerrada(c.sesion)]),['#atajos',B.atajos.titulo]]).map(n=>`<a href="${esc(n[0])}"${n[2]?' class="off"':''}>${n[2]?LK:''}${esc(n[1])}</a>`).join('');
+$('nav').innerHTML=(isEnt||isEval?[[idxHref(),'Índice'],['#portada',isEval?'Evaluación formativa':'Entregas'],[idxHref('atajos'),B.atajos.titulo]]:APP&&APP.modo==='ruta'?[[idxHref(),'Índice'],...vis.map(c=>['#'+c.id,`Ruta ${c.sesion} · ${c.titulo}`]),[idxHref('atajos'),B.atajos.titulo]]:[['#portada','Índice'],...all.map(c=>[rutaHref(c.sesion),`Ruta ${c.sesion}`,cerrada(c.sesion)]),['#atajos',B.atajos.titulo]]).map(n=>`<a href="${esc(n[0])}"${n[2]?' class="off"':''}>${n[2]?LK:''}${esc(n[1])}</a>`).join('');
 
 /* ---------- Esquemas vectoriales de Photoshop para cada paso ---------- */
 let UID=0;
@@ -1786,13 +1954,36 @@ const demo=(c,d,i)=>{const id=`cv-${c.id}-${i}`;const m=modes[d.demo];return `<d
 
 const semDe=c=>B.semanas.find(s=>s.clases.includes(c));
 const TUT='santiago.pazmino@ute.edu.ec';const NOMBRE_EST='[APELLIDOS Y NOMBRES DEL ESTUDIANTE]';
+/* Solicitudes de tutoría y de entrega atrasada. Dos modos (solicitudes.js → modo):
+   'correo' (publicado): el botón abre un mensaje nuevo en el correo UTE (Outlook web) con el texto listo, más «Copiar texto».
+   'base' (sin publicar hasta conectar Supabase): formulario con nombre y correo UTE (y motivo + justificativo en atrasada);
+   asignatura, ruta, tipo y tema van solos; se guarda en la tabla compartida y lo ve la app «Rutas docente». */
+const SC=B.solicitudes||{};const MODO=SC.modo==='base'?'base':'correo';
+const SOL=(SC.activo&&SC.url&&SC.anonKey)?SC:null;const ASIG=SC.asignatura||'imagen-digital';
+const MAXMB=5,TIPOS_ARCH=['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf'];
 const owa=(asunto,cuerpo)=>'https://outlook.office365.com/owa/?path='+encodeURIComponent('/mail/action/compose')+'&to='+encodeURIComponent(TUT)+'&subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);
 const copiaTxt=(asunto,cuerpo)=>`Para: ${TUT}\nAsunto: ${asunto}\n\n${cuerpo}`;
 const tutDatos=c=>[`Solicitud de tutoría – Imagen Digital – Ruta ${c.sesion}: ${c.titulo}`,`Yo, ${NOMBRE_EST}, solicito una tutoría sobre el tema Ruta ${c.sesion}: ${c.titulo}.\n\nObservaciones: `];
 const atrDatos=e=>[`Solicitud de entrega atrasada – Imagen Digital – ${e.nombre}`,`Yo, ${NOMBRE_EST}, solicito se revise y se reciba el trabajo atrasado ${e.nombre} por los siguientes motivos: [escribe aquí el motivo]. En archivo adjunto, la justificación correspondiente, avalada por el centro médico de la universidad o por el IESS.`];
-const correoBtns=(d,txt)=>`<div class="correo"><a class="subir tut" href="${esc(owa(d[0],d[1]))}" target="_blank" rel="noopener">${txt} →</a><button type="button" class="copiar" data-copy="${esc(copiaTxt(d[0],d[1]))}">Copiar texto</button></div><p class="note" style="margin:6px 0 0">Si después de entrar a tu correo UTE no aparece el mensaje nuevo, vuelve a tocar el botón, o toca «Copiar texto» y pégalo en un mensaje nuevo.</p>`;
-const tutHTML=c=>`<div class="tutoria"><h3 style="margin-top:22px">¿Necesitas una tutoría?</h3><p class="note" style="margin:0 0 10px">Se abre tu correo UTE (entra con tu usuario institucional) con un mensaje nuevo listo para el profesor. Escribe tus apellidos y nombres donde dice «${NOMBRE_EST}» y agrega tus dudas en «Observaciones».</p>${correoBtns(tutDatos(c),'Solicitar tutoría')}</div>`;
-const atrHTML=e=>`<div class="tutoria" style="margin-top:12px">${correoBtns(atrDatos(e),'Solicitar entrega atrasada')}<p class="note" style="margin:6px 0 0">Envíalo desde tu correo institucional, escribe tus apellidos y nombres y el motivo, y adjunta la justificación del centro médico de la universidad o del IESS.</p></div>`;
+const correoBtns=(d,txt)=>`<div class="correo"><a class="subir tut" href="${esc(owa(d[0],d[1]))}" target="_blank" rel="noopener">${txt} →</a><button type="button" class="copiar" data-copy="${esc(copiaTxt(d[0],d[1]))}">Copiar texto</button></div>`;
+const NOTA_CORREO='Si después de entrar a tu correo UTE no aparece el mensaje nuevo, vuelve a tocar el botón, o toca «Copiar texto» y pégalo en un mensaje nuevo.';
+const NOTA_ATR=MODO==='base'?'Escribe el motivo y sube la justificación del centro médico de la universidad o del IESS (foto o PDF, hasta 5 MB).':'Envíalo desde tu correo institucional, escribe tus apellidos y nombres y el motivo, y adjunta la justificación del centro médico de la universidad o del IESS.';
+const entId=e=>String(e.url||'').split('id=')[1]||null;
+const solFila=(m,v)=>({asignatura:ASIG,tipo:m.tipo,ruta:m.ruta,entrega_id:m.entrega_id||null,entrega:m.entrega||null,tema:m.tipo==='tutoria'?`Ruta ${m.ruta}: ${m.titulo}`:m.entrega,
+  nombre:(v.nombre||'').trim().replace(/\s+/g,' ').toUpperCase().slice(0,120),correo:(v.correo||'').trim().toLowerCase().slice(0,120),texto:(v.texto||'').trim().slice(0,1000)||null,pregunta:(v.pregunta||'').trim().slice(0,1000)||null,es_prueba:!!v.prueba,origen:APP?'app':'semanal'});
+const solForm=(m,txt)=>{const fid=`sf-${m.tipo}-${m.ruta}-${m.entrega_id||''}`;const atr=m.tipo==='atrasada';
+return `<div class="sol"><button type="button" class="subir tut abrir" aria-expanded="false" aria-controls="${fid}">${txt} →</button>
+<form class="solf" id="${fid}" hidden data-meta="${esc(JSON.stringify(m))}"><p class="note" style="margin:0">${atr?'Entrega':'Tema'}: <b>${esc(atr?m.entrega:`Ruta ${m.ruta}: ${m.titulo}`)}</b> · Imagen Digital</p>
+<label>APELLIDOS Y NOMBRES<input name="nombre" required minlength="3" maxlength="120" autocomplete="name" autocapitalize="characters"></label>
+<label>Correo institucional UTE<input name="correo" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="usuario@ute.edu.ec"></label>
+${atr?'':`<label>Tu inquietud o pregunta sobre el tema<textarea name="pregunta" rows="3" maxlength="1000" required placeholder="Por ejemplo: cómo usar la herramienta Pincel corrector, o entender mejor cuándo conviene Curvas en lugar de Niveles"></textarea></label>`}
+${atr?`<label>Motivo del atraso<textarea name="texto" rows="3" maxlength="1000" required></textarea></label><label>Justificación (foto o PDF, hasta ${MAXMB} MB)<input name="archivo" type="file" accept="image/*,application/pdf" required></label>`:''}
+<button type="submit" class="subir tut">Enviar solicitud</button><p class="note solmsg" style="margin:0" aria-live="polite"></p></form></div>`};
+const tutHTML=c=>MODO==='base'?`<div class="tutoria"><h3 style="margin-top:22px">¿Necesitas una tutoría?</h3><p class="note" style="margin:0 0 10px">Escribe tu nombre y tu correo UTE: la solicitud le llega al profesor con el tema de esta ruta.</p>${solForm({tipo:'tutoria',ruta:c.sesion,titulo:c.titulo},'Solicitar tutoría')}</div>`
+:`<div class="tutoria"><h3 style="margin-top:22px">¿Necesitas una tutoría?</h3><p class="note" style="margin:0 0 10px">Se abre tu correo UTE (entra con tu usuario institucional) con un mensaje nuevo listo para el profesor. Escribe tus apellidos y nombres donde dice «${NOMBRE_EST}» y agrega tus dudas en «Observaciones».</p>${correoBtns(tutDatos(c),'Solicitar tutoría')}<p class="note" style="margin:6px 0 0">${NOTA_CORREO}</p></div>`;
+const atrHTML=e=>`<div class="tutoria" style="margin-top:12px">${MODO==='base'?solForm({tipo:'atrasada',ruta:e.rutas[0],entrega:e.nombre,entrega_id:entId(e)},'Solicitar entrega atrasada'):correoBtns(atrDatos(e),'Solicitar entrega atrasada')}</div>`;
+const atrNota=()=>ENT.some(e=>entEstado(e)==='cerrada')?`<p class="note" style="max-width:70ch">Entregas atrasadas: ${esc(NOTA_ATR)}${MODO==='base'?'':' '+esc(NOTA_CORREO)}</p>`:'';
+const EVP=B.rubricas?B.rubricas.periodos:[];const evalHTML=c=>{const p=EVP.find(x=>x.rutas.includes(c.sesion));if(!p)return '';const href=APP?'evaluacion.html':'https://santipazmi.github.io/rutas-imagen-digital/evaluacion.html';return `<div class="tutoria"><h3 style="margin-top:22px">Evaluación formativa · ${esc(p.nombre)}</h3><p class="note" style="margin:0 0 10px">Haz tu autoevaluación y la coevaluación de un compañero con las rúbricas del curso. El profesor hace la heteroevaluación. Con las tres puedes exportar tu reporte.</p><a class="subir" href="${href}"${APP?'':' target="_blank" rel="noopener"'}>Ir a la evaluación formativa →</a></div>`};
 const clase=c=>{const n=all.indexOf(c),pv=all[n-1],nx=all[n+1];if(cerrada(c.sesion))return `<section class="view band cls" id="v-${c.id}" hidden><div class="wrap">
 <p class="note" style="margin-bottom:14px"><a href="${idxHref()}">Índice</a> · ${esc(semDe(c).titulo)}</p>
 <div class="chead"><div class="num">${c.sesion}</div><div><div class="meta"><span><b>Ruta ${c.sesion}</b></span><span><b>${esc(fechaDe(c))}</b></span></div><h2>${esc(c.titulo)}</h2></div></div>
@@ -1809,7 +2000,7 @@ ${(c.demos||[]).map((d,i)=>demo(c,d,i)).join('')}</div>
 <div class="cols" style="margin-top:24px">
 <div><div class="open"><span class="t">${esc(c.abierto.t)}</span><p>${esc(c.abierto.d)}</p><h3 style="font-size:16px">Variantes para explorar</h3>${list(c.abierto.explora)}</div>
 <div class="auto"><span class="t">Trabajo autónomo</span><p style="margin:0">${esc(c.autonomo)}</p></div></div>
-<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${APP&&B.moodle&&B.moodle[c.sesion]!=null?`<p class="note" style="margin:10px 0 6px">En Moodle: ${esc(ENT[B.moodle[c.sesion]].nombre)}</p>${entBoton(ENT[B.moodle[c.sesion]])}`:''}${tutHTML(c)}</div></div></div>
+<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${APP&&B.moodle&&B.moodle[c.sesion]!=null?`<p class="note" style="margin:10px 0 6px">En Moodle: ${esc(ENT[B.moodle[c.sesion]].nombre)}</p>${entBoton(ENT[B.moodle[c.sesion]])}`:''}${evalHTML(c)}${tutHTML(c)}</div></div></div>
 <div class="sec"><h3 class="sh"><span>4</span>Resultados esperados</h3><div class="box"><h3>Lo que debes poder mostrar al terminar</h3>${list(c.resultados,'must')}<p class="crit" style="margin:12px 0 0">${esc(c.criterio)}</p></div></div>
 <div class="pn">${pv?`<a href="${rutaHref(pv.sesion)}">← Ruta ${pv.sesion}: ${esc(pv.titulo)}</a>`:`<a href="${idxHref()}">← Índice</a>`}${nx?`<a href="${rutaHref(nx.sesion)}">Ruta ${nx.sesion}: ${esc(nx.titulo)} →</a>`:`<a href="${idxHref()}">Volver al índice</a>`}</div>
 </div></section>`};
@@ -1853,11 +2044,11 @@ let vu=0,out='';for(let w=1;w<=Math.ceil(B.mapa.length/2);w++){const ns=[2*w-1,2
 const todas=ns.every(n=>dada(n)),hoyS=ns.some(n=>!dada(n)&&!cerrada(n));out+=`<h3 class="semana" id="semana-${w}">Semana ${w} <span class="note">· ${todas?'ya dada en clase':esc(semTxt(w))}</span></h3><div class="cards">${ns.map(tarj).join('')}</div>`}
 return `<section class="band cls" id="mapa"><div class="wrap"><h2>Las rutas, semana por semana</h2><p class="note">Cada semana trae dos rutas: lunes (3 h) y martes (2 h). El número de cada ruta es el de su sesión en el sílabo.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>${out}</div></section>\n`};
 const NV=APP&&APP.modo==='indice'?nivelesHTML():null;
-$('indice').innerHTML=isEnt?entregasHTML():(APP?(NV?NV.html:'')+entBloque()+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2><p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
+$('indice').innerHTML=isEval?EVAL.html():isEnt?entregasHTML():(APP?(NV?NV.html:'')+entBloque()+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2><p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
 ${B.semanas.map(s=>`<h3 style="margin-top:30px">${esc(s.titulo)} <span class="note">· ${esc(s.fecha)}</span></h3><div class="cards">${s.clases.map(c=>cerrada(c.sesion)?`<a class="card cerrada" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))}</p><span class="abre">${LK}${esc(abreTxt(c.sesion))}</span></div></a>`:dada(c.sesion)?`<div class="card pasada"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><h3 style="margin-top:6px"><span class="dada">Ya dada en clase</span></h3><p style="margin:4px 0 8px"><a class="repasar" href="${rutaHref(c.sesion)}">Quiero repasar →</a></p></div></div>`:`<a class="card" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><p style="margin-bottom:6px">${esc(c.encargo)}</p><span class="go">Abrir la ruta →</span></div></a>`).join('')}</div>`).join('')}</div></section>
 <section class="band cls" id="mapa"><div class="wrap"><h2>Mapa del sílabo: las 32 sesiones</h2><p class="note">${B.semanaPagina?`Esta página trae la semana ${B.semanaPagina}. Las demás sesiones están en la página de su semana.`:ids.size>=B.mapa.length?'Cada sesión tiene su ruta: haz clic para abrirla.':'Las sesiones con ruta se abren con un clic. Las demás están en preparación y se irán sumando a esta misma página.'}</p>
 ${B.unidades.map(u=>`<h3 style="margin-top:26px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><p class="note">${esc(u.d)}</p><div class="mapa">${B.mapa.filter(m=>m[1]===u.n).map(m=>{const on=ids.has(m[0]);const lk=on&&cerrada(m[0]),pa=on&&dada(m[0]);const inner=`<span class="mn">${m[0]}</span><span class="mt">${esc(m[2])}</span><span class="ms">${esc(F[m[0]]?diaTxt(F[m[0]]):semDia(m[0]))}</span><span>${ia(m[3])}</span><span class="mg">${lk?LK+esc(abreTxt(m[0])):pa?REPASO(m[0]):on?'Abrir la ruta →':B.semanaPagina?'En la página de su semana':'En preparación'}</span>`;return lk?`<a class="ses on cerrada" href="${rutaHref(m[0])}">${inner}</a>`:pa?`<div class="ses on pasada">${inner}</div>`:on?`<a class="ses on" href="${rutaHref(m[0])}">${inner}</a>`:`<div class="ses">${inner}</div>`}).join('')}</div>`).join('')}</div></section>`)+`
-<section class="band cls"><div class="wrap"><h2>${esc(B.atajos.titulo)}</h2><p class="lead" style="max-width:70ch">${esc(B.atajos.intro)}</p><a class="card" href="#atajos" style="grid-template-columns:minmax(0,1fr);margin-top:14px"><div><h3>Teclas de Photoshop y ${B.atajos.fichas.length} trucos</h3><p class="note" style="margin-bottom:6px">${B.atajos.fichas.map(f=>esc(f.nombre)).join(' · ')}</p><span class="go">Abrir Atajos de ruta →</span></div></a></div></section>
+<section class="band cls"><div class="wrap"><h2>${esc(B.atajos.titulo)}</h2><p class="lead" style="max-width:70ch">${esc(B.atajos.intro)}</p><a class="card" href="${idxHref('atajos')}" style="grid-template-columns:minmax(0,1fr);margin-top:14px"><div><h3>Teclas de Photoshop y ${B.atajos.fichas.length} trucos</h3><p class="note" style="margin-bottom:6px">${B.atajos.fichas.map(f=>esc(f.nombre)).join(' · ')}</p><span class="go">Abrir Atajos de ruta →</span></div></a></div></section>
 <section class="band cls" id="reglas"><div class="wrap"><h2>Cómo usar estas rutas</h2><div class="rules">${B.reglas.map(r=>`<div><h3>${esc(r[0])}</h3><p style="margin:0">${esc(r[1])}</p></div>`).join('')}</div><p class="note" style="margin-top:14px">Niveles de IA de la UTE: ${Object.keys(B.niveles_ia).map(ia).join(' ')}</p></div></section>`;
 const AT=B.atajos;
 const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class="wrap">
@@ -1951,9 +2142,31 @@ const cvs=[...document.querySelectorAll('canvas[data-demo]')];
 const fit=c=>{const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(1,Math.round(r.width*d));c.height=Math.max(1,Math.round(r.height*d))};
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));cvs.forEach(c=>{fit(c);ro.observe(c)});
 if(NV)nivelesWire(NV.prox);
+if(isEval)EVAL.wire();
 addEventListener('hashchange',route);route();
 const copiar=t=>{if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no(e)}a.remove()})};
-if(document.addEventListener)document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button.copiar');if(!b)return;copiar(b.dataset.copy).then(()=>{b.textContent='Texto copiado ✓'},()=>{b.textContent='No se pudo copiar'});setTimeout(()=>{b.textContent='Copiar texto'},3000)});
+const NK='rid-datos';const leeDatos=()=>{try{return JSON.parse(localStorage.getItem(NK)||'{}')}catch(e){return {}}};const guardaDatos=d=>{try{localStorage.setItem(NK,JSON.stringify(Object.assign(leeDatos(),d)))}catch(e){}};
+const PRUEBA=!!(SC.prueba||(typeof location!=='undefined'&&/[?&]prueba=1\b/.test(location.search||'')));
+const API=()=>SOL.url.replace(/\/+$/,'');const HDR=t=>Object.assign({apikey:SOL.anonKey,Authorization:'Bearer '+SOL.anonKey},t?{'Content-Type':t}:{});
+const uid=()=>(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const subeArchivo=(f,fila)=>{const ext=(f.type==='application/pdf'?'pdf':(f.type.split('/')[1]||'img')).replace(/[^a-z0-9]/g,'');const ruta=`${fila.asignatura}/${fila.entrega_id||'sin-id'}/${uid()}.${ext}`;
+  return fetch(`${API()}/storage/v1/object/justificativos/${ruta}`,{method:'POST',headers:HDR(f.type),body:f}).then(r=>{if(!r.ok)throw new Error('archivo');return ruta})};
+const enviaSolicitud=(fila,arch)=>{if(!SOL)return Promise.reject(new Error('apagado'));return (arch?subeArchivo(arch,fila):Promise.resolve(null)).then(ruta=>{if(ruta)fila.archivo=ruta;
+  return fetch(`${API()}/rest/v1/solicitudes`,{method:'POST',headers:Object.assign(HDR('application/json'),{Prefer:'return=minimal'}),body:JSON.stringify(fila)})}).then(r=>{if(!r.ok)throw new Error('tabla');return fila})};
+if(document.addEventListener){
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+const ab=t.closest('button.abrir');if(ab){const f=$(ab.getAttribute('aria-controls'));if(!f)return;const ver=f.hidden;f.hidden=!ver;ab.setAttribute('aria-expanded',String(ver));if(ver){const d=leeDatos();['nombre','correo'].forEach(k=>{if(!f.elements[k].value&&d[k])f.elements[k].value=d[k]});f.elements.nombre.focus&&f.elements.nombre.focus()}return}
+const b=t.closest('button.copiar');if(!b||!b.dataset.copy)return;
+copiar(b.dataset.copy).then(()=>{b.textContent='Texto copiado ✓'},()=>{b.textContent='No se pudo copiar'});setTimeout(()=>{b.textContent='Copiar texto'},3000)});
+document.addEventListener('submit',e=>{const f=e.target&&e.target.closest&&e.target.closest('form.solf');if(!f)return;e.preventDefault();
+const msg=f.querySelector('.solmsg'),btn=f.querySelector('button[type=submit]');const v={nombre:f.elements.nombre.value,correo:f.elements.correo.value,texto:f.elements.texto?f.elements.texto.value:'',pregunta:f.elements.pregunta?f.elements.pregunta.value:'',prueba:PRUEBA};
+if(!/@/.test(v.correo)||v.nombre.trim().length<3){msg.textContent='Escribe tus apellidos y nombres y tu correo UTE.';return}
+const arch=f.elements.archivo&&f.elements.archivo.files&&f.elements.archivo.files[0];
+if(f.elements.archivo){if(!arch){msg.textContent='Sube la justificación (foto o PDF).';return}if(arch.size>MAXMB*1048576){msg.textContent=`El archivo pesa más de ${MAXMB} MB.`;return}if(!TIPOS_ARCH.includes(arch.type)){msg.textContent='Solo se aceptan fotos o PDF.';return}}
+guardaDatos({nombre:v.nombre.trim(),correo:v.correo.trim()});const fila=solFila(JSON.parse(f.dataset.meta),v);
+if(!SOL){msg.textContent='El envío de solicitudes todavía no está activo. Avísale al profesor en clase.';return}
+btn.disabled=true;msg.textContent='Enviando…';
+enviaSolicitud(fila,arch).then(()=>{msg.textContent='✓ Solicitud enviada. El profesor la verá en su app.';f.dataset.enviado='1';if(f.elements.texto)f.elements.texto.value='';if(f.elements.pregunta)f.elements.pregunta.value='';if(f.elements.archivo)f.elements.archivo.value=''},err=>{msg.textContent=err.message==='archivo'?'No se pudo subir el archivo. Revisa tu conexión e inténtalo otra vez.':'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'}).then(()=>{btn.disabled=false})})}
 document.querySelectorAll('.btns[data-for]').forEach(grp=>grp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(grp.dataset.for).dataset.mode=b.dataset.mode;grp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const t0=performance.now();

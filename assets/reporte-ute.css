@@ -1,0 +1,35 @@
+/* Plantilla de reportes UTE (rúbricas y evaluación formativa).
+   Línea gráfica tomada del archivo de rúbricas del docente (Rubricas_Formativas_Imagen_Digital.xlsx):
+   Arial; títulos #173A50; texto #243746; barras de sección #005E9F con texto blanco;
+   encabezados de tabla #EAF3F8; escala #EFF6EB; filas alternas #F5F7F8; bordes #C8D4DC; verde UTE #7DBD5B.
+   Logo: logo-ute.png (extraído del mismo archivo). La comparten la app de estudiantes y la app «Rutas docente». */
+.rep-ute{--ute-tit:#173A50;--ute-txt:#243746;--ute-azul:#005E9F;--ute-verde:#7DBD5B;--ute-th:#EAF3F8;--ute-esc:#EFF6EB;--ute-alt:#F5F7F8;--ute-borde:#C8D4DC;--ute-gris:#4B5B65;
+  background:#fff;color:var(--ute-txt);font:10.5pt/1.45 Arial,Helvetica,sans-serif;max-width:820px;margin:0 auto;padding:28px 32px 24px;box-sizing:border-box}
+.rep-ute *{box-sizing:border-box}
+.rep-ute .rep-cab{display:flex;align-items:center;gap:18px;border-bottom:3px solid var(--ute-azul);padding-bottom:12px;margin-bottom:6px}
+.rep-ute .rep-logo{width:86px;height:auto;flex:none}
+.rep-ute .rep-inst{font-weight:700;color:var(--ute-tit);font-size:11pt;letter-spacing:.03em;text-transform:uppercase;margin:0}
+.rep-ute .rep-sub{color:var(--ute-gris);font-size:9.5pt;margin:2px 0 0}
+.rep-ute .rep-franja{height:5px;background:linear-gradient(90deg,var(--ute-verde),var(--ute-azul));margin:0 0 16px}
+.rep-ute h1{color:var(--ute-tit);font-size:17pt;margin:6px 0 4px;font-weight:700}
+.rep-ute h2{background:var(--ute-azul);color:#fff;font-size:10pt;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px;margin:18px 0 0}
+.rep-ute .rep-escala{background:var(--ute-esc);color:var(--ute-tit);font-weight:700;font-size:9pt;padding:7px 10px;margin:10px 0}
+.rep-ute table{width:100%;border-collapse:collapse;margin:0 0 4px;font-size:9.5pt}
+.rep-ute th{background:var(--ute-th);color:var(--ute-tit);text-align:left;font-weight:700;padding:6px 8px;border:1px solid var(--ute-borde)}
+.rep-ute td{padding:6px 8px;border:1px solid var(--ute-borde);vertical-align:top}
+.rep-ute tbody tr:nth-child(even) td{background:var(--ute-alt)}
+.rep-ute td.n,.rep-ute th.n{width:64px;text-align:center}
+.rep-ute .rep-datos td:first-child{width:150px;font-weight:700;color:var(--ute-tit);background:var(--ute-th)}
+.rep-ute tr.rep-total td{font-weight:700;color:var(--ute-tit);background:var(--ute-esc)}
+.rep-ute .rep-pend{color:#9a5b00;font-weight:700}
+.rep-ute .rep-ok{color:#2e7d32;font-weight:700}
+.rep-ute .rep-nota{font-size:9pt;color:var(--ute-gris);margin:8px 0 0}
+.rep-ute .rep-pie{border-top:1px solid var(--ute-borde);margin-top:22px;padding-top:8px;font-size:8.5pt;color:var(--ute-gris);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media print{
+  @page{size:A4;margin:14mm}
+  body.rep-imprimir *{visibility:hidden!important}
+  body.rep-imprimir .rep-ute,body.rep-imprimir .rep-ute *{visibility:visible!important}
+  body.rep-imprimir .rep-ute{position:absolute;left:0;top:0;padding:0;max-width:none}
+  .rep-ute h2,.rep-ute th,.rep-ute .rep-escala,.rep-ute tr.rep-total td,.rep-ute tbody tr:nth-child(even) td,.rep-ute .rep-franja{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rep-ute tr{break-inside:avoid}
+}
