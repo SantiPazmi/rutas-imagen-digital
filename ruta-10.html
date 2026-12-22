@@ -586,7 +586,7 @@ const BITACORA = {
     ],
     fuente: ["Guía del usuario de Photoshop", "https://helpx.adobe.com/es/photoshop/user-guide.html"]
   },
-  pie: "Rutas en versión beta. Cada ruta lleva el número de su sesión en el sílabo; las semanas siguen el orden del sílabo y pueden ajustarse en clase. Las vistas previas son esquemas y simulaciones en el navegador; los nombres de menús en español pueden variar según la versión de Photoshop."
+  pie: "Cada ruta lleva el número de su sesión en el sílabo; las semanas siguen el orden del sílabo y pueden ajustarse en clase. Las vistas previas son esquemas y simulaciones en el navegador; los nombres de menús en español pueden variar según la versión de Photoshop."
 };
 
 BITACORA.semanas.push(
@@ -1561,7 +1561,7 @@ const list=(a,cls='')=>`<ul class="${cls}">${a.map(x=>`<li>${esc(x)}</li>`).join
 const modes={raster:[['raster','Raster de cerca'],['vector','Vector de cerca'],['lejos','Ambas de lejos']],color:[['rgb','RGB · pantalla'],['cmyk','CMYK · simulación de impresión']],histo:[['oscura','Subexpuesta'],['clara','Sobreexpuesta'],['plana','Sin contraste'],['normal','Corregida']],curvas:[['lineal','Recta'],['s','Curva en S'],['sombras','Sombras arriba']],dominante:[['calida','Dominante cálida'],['fria','Dominante fría'],['neutra','Neutralizada']],encuadre:[['completa','Completa'],['pano','16:9'],['vert','4:5'],['cuad','1:1']],retoque:[['antes','Antes'],['despues','Después'],['zonas','Zonas intervenidas']],mascara:[['foto','Foto'],['mask','Máscara'],['res','Resultado']],fusion:[['normal','Normal'],['multiply','Multiplicar'],['screen','Trama'],['overlay','Superponer'],['color','Color']],integracion:[['pegado','Pegado'],['integrado','Integrado']],perspectiva:[['error','Con errores'],['ok','Corregido']],doble:[['retrato','Retrato'],['paisaje','Paisaje'],['doble','Doble exposición']],direccion:[['calida','Cálida y suave'],['fria','Fría y dura'],['contraste','Alto contraste']],jerarquia:[['sin','Sin jerarquía'],['con','Con jerarquía']],reticula:[['portada','Portada'],['reticula','Retícula'],['lectura','Recorrido de lectura']],sistema:[['portada','Portada'],['post','Post'],['historia','Historia'],['banner','Banner']],coherencia:[['antes','Antes'],['despues','Después']]};
 const titulosDemo={raster:'Raster y vector',color:'RGB y CMYK',capas:'Una imagen por capas',histo:'El histograma',curvas:'Curvas',dominante:'Dominantes de color',encuadre:'Encuadre y tercios',retoque:'Limpieza y retoque',mascara:'Máscara de capa',fusion:'Modos de fusión',integracion:'Integración',perspectiva:'Horizonte, perspectiva y sombra',doble:'Doble exposición',direccion:'Direcciones de arte',jerarquia:'Jerarquía tipográfica',reticula:'Retícula y lectura',sistema:'Un sistema, cuatro piezas',coherencia:'Coherencia del sistema'};
 
-$('brand').innerHTML=`<b>${esc(B.marca.nombre)}</b><span>${esc(B.marca.linea)}</span><span>${esc(B.marca.version)}</span>`;
+$('brand').innerHTML=`<b>${esc(B.marca.nombre)}</b><span>${esc(B.marca.linea)}</span>${B.beta?'<span>Versión beta</span>':''}`;
 const HM=B.materia;
 $('heroText').innerHTML=`<p class="kick">${esc(HM.nombre)}</p><h1>${esc(HM.titulo)}</h1><p class="lead">${esc(HM.lead)}</p><div class="facts">${HM.datos.filter(d=>!(B.app&&d[0]==='Unidades')).map(d=>`<div><b>${esc(d[0])}</b>${[].concat(d[1]).map(esc).join('<br>')}</div>`).join('')}</div>`;
 $('heroCap').textContent=HM.pie_hero;
@@ -1852,7 +1852,7 @@ const atajosHTML=`<section class="view band cls" id="v-atajos" hidden><div class
 <div class="pn"><a href="#portada">← Índice</a></div>
 </div></section>`;
 $('main').innerHTML=vis.map(clase).join('')+(APP&&APP.modo==='ruta'?'':atajosHTML);
-$('foot').innerHTML=`<p class="note">${esc(B.pie)}</p><p class="note" style="margin:0"><b>${esc(B.marca.nombre)}</b> · ${esc(B.marca.linea)}</p>`;
+$('foot').innerHTML=`<p class="note">${B.beta?'Rutas en versión beta. ':''}${esc(B.pie)}</p><div class="note creditos" id="creditos"><p style="margin:0 0 4px"><b style="color:var(--ink)">Créditos</b></p><p style="margin:0 0 3px"><b>Autoría:</b> Mg. Santiago Pazmiño, docente, autor y diseño pedagógico y curricular. Carrera de Diseño Gráfico, Facultad de Arquitectura y Urbanismo, Universidad UTE, asignatura Imagen Digital.</p><p style="margin:0 0 3px"><b>Uso de IA:</b> Desarrollo y redacción asistidos con Claude, de Anthropic, bajo dirección y revisión del docente.</p><p style="margin:0 0 3px"><b>Recursos de terceros:</b> los tutoriales y canales enlazados, y los videos o imágenes de Pexels y Pixabay, pertenecen a sus autores y se usan con su licencia.</p><p style="margin:0"><b>Licencia:</b> CC BY-NC-SA 4.0, sujeta a la política de propiedad intelectual de la Universidad UTE.</p></div><p class="note" style="margin:14px 0 0"><b>${esc(B.marca.nombre)}</b> · ${esc(B.marca.linea)}</p>`;
 
 /* ---------- Demos animadas ---------- */
 const W=640,H=360;
