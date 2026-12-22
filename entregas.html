@@ -137,6 +137,13 @@ footer{border-top:10px solid var(--ink)}
 .subir.off,button.subir:disabled{cursor:default}
 #evRep{background:#fff;margin:18px 0;padding:6px 0}
 #evRep .ev-rep-acc{padding:0 32px 20px}
+.lec{border:2px solid var(--yel);padding:14px 16px;margin:0 0 22px;max-width:900px}
+.lec-t{font-weight:800;font-size:18px;margin:0 0 4px}
+.lec ul{margin:0;padding-left:20px}.lec li{margin:0 0 8px}
+.lec-m{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;margin-left:6px;vertical-align:middle;border:1px solid}
+.lec-m.prop{color:var(--yel);border-color:var(--yel)}.lec-m.guia{color:var(--ok);border-color:var(--ok)}
+.lec-s{font-weight:700;font-size:14px;margin:10px 0 4px}
+.lec-rec{border-left:3px solid var(--yel);padding:4px 0 4px 12px;margin:0 0 20px;font-size:15px}
 .correo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .copiar{min-height:48px;padding:0 16px;background:transparent;color:var(--ink);border:2px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .copiar:hover,.copiar:focus-visible{border-color:var(--acc);color:var(--acc)}
@@ -1597,6 +1604,380 @@ BITACORA.solicitudes = {
 };
 /* Rúbricas formativas de Imagen Digital, tomadas tal cual del archivo del canal de rúbricas (se generan desde el xlsx). */
 BITACORA.rubricas = {"fuente": "Rubricas_Formativas_Imagen_Digital.xlsx (canal de rúbricas)", "escala": [[3, "Competencia adquirida", "se observa de forma consistente y autónoma"], [2, "En proceso avanzado", "se observa generalmente"], [1, "En proceso inicial", "se observa parcialmente"], [0, "Competencia no adquirida", "aún no se evidencia"]], "ponderacion": {"hetero": {"peso": 0.6, "max": 57, "nota_max": 6}, "auto": {"peso": 0.2, "max": 42, "nota_max": 2}, "co": {"peso": 0.2, "max": 36, "nota_max": 2}}, "nota_total_max": 10, "formula": "nota = puntaje * nota_max / max; total = suma de las tres notas (sobre 10), como en la hoja PROMEDIOS", "auto": {"titulo": "Autoevaluación individual", "instruccion": "Marca el nivel que mejor te describe en cada aspecto.", "secciones": [{"titulo": "DISCIPLINA", "items": [{"id": "a1", "n": 1, "texto": "Soy puntual."}, {"id": "a2", "n": 2, "texto": "Mantengo mi espacio de trabajo ordenado."}, {"id": "a3", "n": 3, "texto": "Destino el espacio adecuado para mi aprendizaje."}, {"id": "a4", "n": 4, "texto": "Cumplo con los tiempos y plazos establecidos para la entrega de trabajos."}]}, {"titulo": "RELACIÓN CON COMPAÑEROS", "items": [{"id": "a5", "n": 5, "texto": "Participo activamente en el trabajo colaborativo"}]}, {"titulo": "ATENCIÓN A CLASES", "items": [{"id": "a6", "n": 6, "texto": "Presto la debida atención a clases cuando el docente o un compañero exponen algún tema."}]}, {"titulo": "INTERÉS EN CLASES", "items": [{"id": "a7", "n": 7, "texto": "Termino a tiempo las actividades asignadas en la clase."}, {"id": "a8", "n": 8, "texto": "Organizo y entrego los trabajos de acuerdo con los parámetros solicitados por el docente."}, {"id": "a9", "n": 9, "texto": "Realizo preguntas acerca de temas que no comprendo."}]}, {"titulo": "PARTICIPACIÓN EN CLASE", "items": [{"id": "a10", "n": 10, "texto": "Busco información adicional a la que el docente me proporciona."}, {"id": "a11", "n": 11, "texto": "Aporto con información adicional en clase cuando el docente o mis compañeros exponen un tema."}]}, {"titulo": "TUTORÍAS", "items": [{"id": "a12", "n": 12, "texto": "Solicito tutorías sobre temas no comprendidos en clase"}, {"id": "a13", "n": 13, "texto": "Asisto a las tutorías convocadas o autoconvocadas."}, {"id": "a14", "n": 14, "texto": "Llevo material complementario para las tutorías."}]}], "observaciones_por_item": true}, "co": {"titulo": "Rúbrica de coevaluación", "instruccion": "Marca el nivel que mejor describa lo observado. Basa tu valoración en acciones y evidencias, no en rasgos personales. Esta coevaluación aporta el 20 % de la nota de evaluación formativa.", "trabajo": "Proyecto integrador (FAU Experience)", "secciones": [{"titulo": "A. Criterios generales: desempeño y comportamiento observable en clase", "items": [{"criterio": "Participación", "texto": "Aporta ideas pertinentes y se involucra en las actividades.", "id": "c1", "n": 1}, {"criterio": "Responsabilidad", "texto": "Cumple acuerdos y tareas asumidas dentro del tiempo previsto.", "id": "c2", "n": 2}, {"criterio": "Escucha y respeto", "texto": "Escucha y ofrece comentarios respetuosos, específicos y útiles.", "id": "c3", "n": 3}, {"criterio": "Colaboración", "texto": "Comparte recursos, respeta roles y facilita el trabajo del equipo.", "id": "c4", "n": 4}, {"criterio": "Enfoque y apoyo", "texto": "Mantiene el foco y pide u ofrece ayuda de manera oportuna.", "id": "c5", "n": 5}, {"criterio": "Cuidado y responsabilidad digital", "texto": "Cuida equipos, archivos y espacio; respeta acuerdos de autoría y uso de IA.", "id": "c6", "n": 6}]}, {"titulo": "B. Criterios específicos: producto final de Imagen Digital (proyecto integrador)", "items": [{"criterio": "Respuesta a la consigna", "texto": "El resultado responde al brief y su intención visual se reconoce: una idea clara expresada en una imagen.", "id": "c7", "n": 7}, {"criterio": "Encuadre y composición", "texto": "La organización visual y el recorte dirigen la atención y apoyan el mensaje.", "id": "c8", "n": 8}, {"criterio": "Dominio técnico", "texto": "Usa con control y precisión las herramientas trabajadas: corrección, capas, máscaras y composición, con un flujo no destructivo.", "id": "c9", "n": 9}, {"criterio": "Calidad de imagen", "texto": "Conserva detalle y evita artefactos o pérdidas tonales que distraen; la resolución y el formato se ajustan a la salida.", "id": "c10", "n": 10}, {"criterio": "Comunicación visual e imagen-tipografía", "texto": "Luz, color y contraste contribuyen al sentido buscado; cuando hay texto, imagen y tipografía forman un sistema legible y coherente.", "id": "c11", "n": 11}, {"criterio": "Entrega y sustentación", "texto": "Entrega los archivos solicitados ordenados y explica sus decisiones con evidencias del trabajo; declara el uso de IA según el nivel indicado en el sílabo.", "id": "c12", "n": 12}]}], "evidencia_por_item": true, "evidencia_general": "Evidencia concreta que sustenta mi valoración:", "preguntas": [{"id": "fortaleza", "texto": "Fortaleza del trabajo que conviene mantener:"}, {"id": "sugerencia", "texto": "Sugerencia específica para mejorar el trabajo:"}], "pregunta_evaluado": {"id": "respuesta_evaluado", "texto": "Respuesta del/de la evaluado/a: ¿qué sugerencia pondré en práctica?"}}, "hetero": {"titulo": "Heteroevaluación", "instruccion": "La realiza el docente: marca el nivel observado en cada aspecto.", "secciones": [{"titulo": "ACTITUDES BÁSICAS", "items": [{"id": "h1", "n": 1, "texto": "Mantiene el entorno ordenado como parte fundamental de la seguridad y la higiene en clase, asegurando un espacio propicio para el aprendizaje."}, {"id": "h2", "n": 2, "texto": "Ordena y cuida con responsabilidad los materiales del aula, demostrando respeto por los recursos y facilitando su uso para todos."}, {"id": "h3", "n": 3, "texto": "Cumple con los tiempos y plazos establecidos para la entrega de trabajos."}]}, {"titulo": "ACTITUDES FRENTE AL APRENDIZAJE", "items": [{"id": "h4", "n": 4, "texto": "Muestra interés genuino y participación activa en la actividad propuesta, evidenciando motivación por el tema."}, {"id": "h5", "n": 5, "texto": "Plantea sus dudas de manera clara, coherente y respetuosa, fomentando un ambiente de diálogo constructivo."}, {"id": "h6", "n": 6, "texto": "Realiza aportes significativos al debate, contribuyendo con ideas relevantes y fundamentadas."}, {"id": "h7", "n": 7, "texto": "Escucha con atención y respeto a sus compañeros, valorando sus opiniones y promoviendo la comunicación efectiva."}, {"id": "h8", "n": 8, "texto": "Se evidencia preparación conceptual para el debate, demostrando conocimiento previo y comprensión del tema."}, {"id": "h9", "n": 9, "texto": "Hace buen uso de los elementos empleados en clase, como recursos audiovisuales o materiales de apoyo, para enriquecer su participación."}]}, {"titulo": "ACTITUDES DE RESPETO Y COLABORACIÓN", "items": [{"id": "h10", "n": 10, "texto": "Cumple los acuerdos propuestos para el desarrollo de la actividad, mostrando compromiso y responsabilidad grupal."}, {"id": "h11", "n": 11, "texto": "Respeta y complementa las opiniones de sus compañeros, promoviendo un ambiente de respeto y colaboración."}, {"id": "h12", "n": 12, "texto": "Presenta sus opiniones de manera clara y ordenada, facilitando la comprensión y el diálogo durante el debate."}]}, {"titulo": "INTERÉS EN CLASES", "items": [{"id": "h13", "n": 13, "texto": "Termina a tiempo las actividades asignadas en la clase."}, {"id": "h14", "n": 14, "texto": "Organiza y entrega los trabajos de acuerdo a los parámetros solicitados por el docente."}, {"id": "h15", "n": 15, "texto": "Realiza preguntas acerca de temas que no comprende."}]}, {"titulo": "PARTICIPACIÓN EN CLASE", "items": [{"id": "h16", "n": 16, "texto": "Busca información adicional a la que le proporciona el docente."}, {"id": "h17", "n": 17, "texto": "Aporta con información adicional en clase cuando el docente o los compañeros exponen un tema."}]}, {"titulo": "TUTORÍAS", "items": [{"id": "h18", "n": 18, "texto": "Solicita tutorías sobre temas no comprendidos en clase."}, {"id": "h19", "n": 19, "texto": "Asiste a las Tutorías autoconvocadas o convocadas por el docente."}]}], "observaciones_por_item": true}, "periodos": [{"id": "nota1", "nombre": "Nota 1", "rutas": [15, 16], "semana": 8}]};
+/* Lecturas previas por TEMA, abordaje o proyecto (nunca por clase). Generado por genlec.js.
+   basica: páginas oficiales de Ayuda/Learn de Adobe que la guía de estudio indica como lectura previa de las rutas del tema («Según la guía»).
+   libro: capítulo opcional del libro del sílabo, correlacionado con su índice público («Propuesta, por confirmar»).
+   art: artículo académico complementario, uno por unidad como máximo, verificado con DOI («Propuesta, por confirmar»). */
+BITACORA.biblio = {
+  retoque: 'Marcas León, A. (2015). <i>Guía práctica: Retoque fotográfico con Photoshop CC</i>. Editorial Macro.',
+  efectos: 'Marcas León, A. (2015). <i>Guía práctica: Aplicación de efectos y filtros con Photoshop CC</i>. Editorial Macro.'
+};
+BITACORA.articulos = {
+  lin: {apa:'Lin, C., Mottaghi, S., & Shams, L. (2024). The effects of color and saturation on the enjoyment of real-life images. <i>Psychonomic Bulletin & Review, 31</i>, 361–372.', url:'https://doi.org/10.3758/s13423-023-02357-4', idioma:'inglés', para:'Cómo el color y la saturación cambian cuánto disfrutamos una imagen.'},
+  nightingale: {apa:'Nightingale, S. J., Wade, K. A., & Watson, D. G. (2017). Can people identify original and manipulated photos of real-world scenes? <i>Cognitive Research: Principles and Implications, 2</i>, Artículo 30.', url:'https://doi.org/10.1186/s41235-017-0067-2', idioma:'inglés', para:'Qué tan bien detectamos una foto manipulada: luz, sombras y ética del montaje.'},
+  hosap: {apa:'Hosap, W., Khundam, C., Preeyawongsakul, P., Vorachart, V., & Noël, F. (2023). The influence of light and color in digital paintings of environmental issues on emotions and cognitions. <i>Informatics, 10</i>(1), Artículo 26.', url:'https://doi.org/10.3390/informatics10010026', idioma:'inglés', para:'Luz y color en imágenes hechas en Photoshop y su efecto en la emoción y la atmósfera.'},
+  guerrero: {apa:'Guerrero Salinas, M., & Mancilla González, E. (2024). Análisis de la percepción visual en la página editorial posmoderna. <i>Zincografía, 8</i>(16), 58–82.', url:'https://doi.org/10.32870/zcr.v8i16.235', idioma:'español', para:'Cómo se recorre con la mirada una página editorial (seguimiento ocular).'},
+  sanchez: {apa:'Sánchez Borrero, G. (2025). Alfabetización en inteligencia artificial: Redefiniendo el diseño gráfico en la era digital. Creatividad transformacional, exploratoria y los desafíos éticos de la colaboración humano-máquina. <i>Cuadernos del Centro de Estudios en Diseño y Comunicación. Ensayos</i>, (259), 183–205.', url:'https://doi.org/10.18682/cdc.vi259.12408', idioma:'español', para:'Creatividad y ética al trabajar el diseño junto con la IA.'}
+};
+BITACORA.lecturas = [
+ {
+  "id": "l1",
+  "tema": "Unidad 1 · Fundamentos de la imagen digital",
+  "rutas": [
+   1,
+   2,
+   3
+  ],
+  "para": "Llegar a la primera semana con la lógica de la imagen digital: píxeles, resolución, color y espacio de trabajo.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesión 1: Interfaz de Photoshop; Sesión 2: Panel Historia y navegación"
+  },
+  "art": null,
+  "basica": [
+   {
+    "t": "Raster y vector",
+    "u": "https://www.adobe.com/learn/photoshop/web/raster-vector",
+    "rutas": [
+     1
+    ]
+   },
+   {
+    "t": "Perfiles de color",
+    "u": "https://helpx.adobe.com/es/photoshop/desktop/adjust-color/color-profiles/about-color-profiles.html",
+    "rutas": [
+     2
+    ]
+   },
+   {
+    "t": "Guía del usuario de Photoshop",
+    "u": "https://helpx.adobe.com/es/photoshop/user-guide.html",
+    "rutas": [
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l2",
+  "tema": "Unidad 2 · Ajustes tonales y de color",
+  "rutas": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "para": "Brillo, contraste, Niveles, Curvas y balance de color con capas de ajuste.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesión 10: Ajuste de imágenes"
+  },
+  "art": "lin",
+  "basica": [
+   {
+    "t": "Ajustar color y tono",
+    "u": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-image-color-and-tone.html",
+    "rutas": [
+     4
+    ]
+   },
+   {
+    "t": "Niveles",
+    "u": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-levels-in-an-image.html",
+    "rutas": [
+     5
+    ]
+   },
+   {
+    "t": "Perfiles de color",
+    "u": "https://helpx.adobe.com/es/photoshop/desktop/adjust-color/color-profiles/about-color-profiles.html",
+    "rutas": [
+     6
+    ]
+   },
+   {
+    "t": "Curvas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-color-and-tone-with-curves.html",
+    "rutas": [
+     7
+    ]
+   },
+   {
+    "t": "Flujos de impresión comercial: RGB y CMYK",
+    "u": "https://helpx.adobe.com/photoshop/desktop/print/prepare-images-for-commercial-printing.html",
+    "rutas": [
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l3",
+  "tema": "Unidad 2 · Encuadre, recorte y retoque",
+  "rutas": [
+   8,
+   9
+  ],
+  "para": "Recortar con intención y limpiar la imagen sin destruirla.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesión 6: Transformar, recortar y enderezar imágenes; Sesión 7: Herramientas de retoque"
+  },
+  "art": null,
+  "basica": [
+   {
+    "t": "Herramienta Recortar",
+    "u": "https://helpx.adobe.com/photoshop/using/tool-techniques/crop-tool.html",
+    "rutas": [
+     8
+    ]
+   },
+   {
+    "t": "Retoque con Pincel corrector",
+    "u": "https://helpx.adobe.com/photoshop/desktop/repair-retouch/clean-restore-images/healing-brush-tool.html",
+    "rutas": [
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l4",
+  "tema": "Unidad 3 · Capas, selecciones, máscaras y fusión",
+  "rutas": [
+   10,
+   11,
+   12
+  ],
+  "para": "Organizar capas, seleccionar y ocultar con máscaras antes de componer.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesión 3: Herramientas de selección; Sesiones 4 y 5: Trabajo con capas I y II"
+  },
+  "art": null,
+  "basica": [
+   {
+    "t": "Crear capas y grupos",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-layers-and-layer-groups.html",
+    "rutas": [
+     10
+    ]
+   },
+   {
+    "t": "Añadir máscaras de capa",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-masks/layer-masks/add-layer-masks.html",
+    "rutas": [
+     11
+    ]
+   },
+   {
+    "t": "Opacidad y modos de fusión",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/apply-layer-effects/set-layer-opacity-and-blending-modes.html",
+    "rutas": [
+     12
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l5",
+  "tema": "Unidad 3 · Imagen compuesta (incluye el primer parcial)",
+  "rutas": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "para": "Integrar varias imágenes con escala, perspectiva y luz coherentes.",
+  "libro": {
+   "ref": "efectos",
+   "cap": "Sesión 9: Fotomontaje"
+  },
+  "art": "nightingale",
+  "basica": [
+   {
+    "t": "Combinar imágenes",
+    "u": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/transform-manipulate-reshape/combine-images-in-photoshop.html",
+    "rutas": [
+     13,
+     16
+    ]
+   },
+   {
+    "t": "Transformación, escala y perspectiva",
+    "u": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/transform-manipulate-reshape/adjust-scale-rotation-and-perspective.html",
+    "rutas": [
+     14
+    ]
+   },
+   {
+    "t": "Crear collages y montajes con capas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-collages-and-montages-using-layers.html",
+    "rutas": [
+     15
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l6",
+  "tema": "Unidad 4 · Proyecto «Una idea, una imagen»",
+  "rutas": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "para": "Luz, color y atmósfera para dar dirección de arte a una sola imagen.",
+  "libro": {
+   "ref": "efectos",
+   "cap": "Sesión 3: Filtros de efectos de iluminación; Sesiones 6 a 8: Retoque fotográfico I, II y III"
+  },
+  "art": "hosap",
+  "basica": [
+   {
+    "t": "Crear collages y montajes con capas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-collages-and-montages-using-layers.html",
+    "rutas": [
+     17
+    ]
+   },
+   {
+    "t": "Variaciones con composiciones de capas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-and-manage-layer-comps.html",
+    "rutas": [
+     18,
+     21
+    ]
+   },
+   {
+    "t": "Crear capas y grupos",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-layers-and-layer-groups.html",
+    "rutas": [
+     19
+    ]
+   },
+   {
+    "t": "Ajustar color y tono",
+    "u": "https://helpx.adobe.com/photoshop/desktop/adjust-color/color-corrections/adjust-image-color-and-tone.html",
+    "rutas": [
+     20
+    ]
+   },
+   {
+    "t": "Guardar y exportar archivos",
+    "u": "https://helpx.adobe.com/photoshop/desktop/save-and-export/save-files/save-your-work.html",
+    "rutas": [
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l7",
+  "tema": "Unidad 5 · Sistema editorial imagen–tipografía",
+  "rutas": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "para": "Relación entre imagen y tipografía en la portada y sus piezas derivadas.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesión 9: Herramientas de texto"
+  },
+  "art": "guerrero",
+  "basica": [
+   {
+    "t": "Capas de texto editables",
+    "u": "https://helpx.adobe.com/photoshop/desktop/text-typography/type-layers-creation/type-layers-in-photoshop.html",
+    "rutas": [
+     23,
+     24
+    ]
+   },
+   {
+    "t": "Crear capas y grupos",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-layers-and-layer-groups.html",
+    "rutas": [
+     25
+    ]
+   },
+   {
+    "t": "Variaciones con composiciones de capas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-and-manage-layer-comps.html",
+    "rutas": [
+     26
+    ]
+   },
+   {
+    "t": "Configuración de exportación",
+    "u": "https://helpx.adobe.com/es/photoshop/desktop/save-and-export/export-files-to-different-formats/export-settings-and-export-location-preferences.html",
+    "rutas": [
+     27
+    ]
+   }
+  ]
+ },
+ {
+  "id": "l8",
+  "tema": "Unidad 6 · Proyecto integrador (incluye parcial, examen final y FAU Experience)",
+  "rutas": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "para": "Flujo no destructivo, versiones, salidas del proyecto y uso responsable de la IA.",
+  "libro": {
+   "ref": "retoque",
+   "cap": "Sesiones 11 y 12: Objetos inteligentes I y II"
+  },
+  "art": "sanchez",
+  "basica": [
+   {
+    "t": "Guía del usuario de Photoshop",
+    "u": "https://helpx.adobe.com/es/photoshop/user-guide.html",
+    "rutas": [
+     28
+    ]
+   },
+   {
+    "t": "Combinar imágenes",
+    "u": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/transform-manipulate-reshape/combine-images-in-photoshop.html",
+    "rutas": [
+     29
+    ]
+   },
+   {
+    "t": "Variaciones con composiciones de capas",
+    "u": "https://helpx.adobe.com/photoshop/desktop/create-manage-layers/create-layer-compositions/create-and-manage-layer-comps.html",
+    "rutas": [
+     30
+    ]
+   },
+   {
+    "t": "Configuración de exportación",
+    "u": "https://helpx.adobe.com/es/photoshop/desktop/save-and-export/export-files-to-different-formats/export-settings-and-export-location-preferences.html",
+    "rutas": [
+     31
+    ]
+   },
+   {
+    "t": "Guardar y exportar archivos",
+    "u": "https://helpx.adobe.com/photoshop/desktop/save-and-export/save-files/save-your-work.html",
+    "rutas": [
+     32
+    ]
+   }
+  ]
+ }
+];
 
 BITACORA.app={modo:'entregas'};BITACORA.materia.titulo='Entregas';BITACORA.materia.lead='Todas las tareas de Moodle de la asignatura, por unidad, con su fecha de entrega y su botón para subirla. Cada una se habilita el día de su primera clase y se cierra a las 23:59 de su fecha.';
 
@@ -1953,6 +2334,18 @@ const pasoHTML=p=>{if(typeof p==='string')return `<li><span>${esc(p)}</span></li
 const demo=(c,d,i)=>{const id=`cv-${c.id}-${i}`;const m=modes[d.demo];return `<div class="demo"><div><canvas class="cv" data-demo="${d.demo}" data-mode="${m?m[0][0]:''}" id="${id}" aria-label="Demostración: ${esc(titulosDemo[d.demo]||'')}"></canvas>${m?`<div class="btns" role="group" aria-label="Vista" data-for="${id}">${m.map((x,j)=>`<button type="button" data-mode="${x[0]}" aria-pressed="${j===0}">${esc(x[1])}</button>`).join('')}</div>`:''}</div><div><h3>Demostración: ${esc(titulosDemo[d.demo]||'')}</h3><p>${esc(d.txt)}</p></div></div>`};
 
 const semDe=c=>B.semanas.find(s=>s.clases.includes(c));
+const LEC=B.lecturas||[],BIB=B.biblio||{},ART=B.articulos||{};const lecDe=n=>LEC.find(l=>l.rutas.includes(n));
+const apaH=t=>(t||'').split(/(<i>|<\/i>)/).reduce((a,x,i,arr)=>x==='<i>'||x==='</i>'?a:a+(arr[i-1]==='<i>'?`<i>${esc(x)}</i>`:esc(x)),'');const apa=k=>apaH(BIB[k]);
+const MG='<span class="lec-m guia">Según la guía</span>',MP='<span class="lec-m prop">Propuesta, por confirmar</span>';
+const NOTA_LEC='<p class="note" style="margin:6px 0 0">Las páginas de Adobe son las lecturas previas que indica la guía de estudio; también están en «Lecturas, tutoriales y referencias» de cada ruta. El capítulo de libro y el artículo son propuestas del docente, por confirmar.</p>';
+const lnk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+const lecHTML=(l,corta,sinNota)=>{if(!l)return'';const a=l.art&&ART[l.art];
+if(corta)return`<p class="lec-rec">Lectura previa del tema «${esc(l.tema.replace(/^Unidad \d · /,''))}»: ${l.basica.map(x=>lnk(x.u,esc(x.t))).join(' · ')} ${MG}${a?` · artículo complementario ${MP}`:''} <span class="note">(${B.semanaPagina?'detalle al inicio de esta semana':`detalle en la <a href="${rutaHref(l.rutas[0])}">Ruta ${l.rutas[0]}</a>`})</span></p>`;
+return`<div class="lec"><p class="lec-t">Lectura previa · ${esc(l.tema)}</p><p class="note" style="margin:0 0 8px">Para las rutas ${l.rutas[0]} a ${l.rutas[l.rutas.length-1]}. ${esc(l.para)}</p>`
++`<p class="lec-s">Básica: Ayuda y tutoriales oficiales de Adobe ${MG}</p><ul>${l.basica.map(x=>`<li>Adobe. (s. f.). <i>${esc(x.t)}</i> [${/\/learn\//.test(x.u)?"Tutorial de Adobe Learn":"Ayuda de Adobe Photoshop"}]. ${lnk(x.u,esc(x.u))} <span class="note">· ruta ${x.rutas.join(', ')}</span></li>`).join('')}</ul>`
++(a?`<p class="lec-s">Complementaria: artículo académico ${MP}</p><ul><li>${apaH(a.apa)} ${lnk(a.url,esc(a.url))}<br><span class="note">${esc(a.para)} En ${esc(a.idioma)}, acceso abierto.</span></li></ul>`:'')
++(l.libro?`<p class="lec-s">Opcional: libro del sílabo ${MP}</p><ul><li>${apa(l.libro.ref)}<br><b>${esc(l.libro.cap)}</b></li></ul>`:'')
++`${sinNota?'':NOTA_LEC}</div>`};
 const TUT='santiago.pazmino@ute.edu.ec';const NOMBRE_EST='[APELLIDOS Y NOMBRES DEL ESTUDIANTE]';
 /* Solicitudes de tutoría y de entrega atrasada. Dos modos (solicitudes.js → modo):
    'correo' (publicado): el botón abre un mensaje nuevo en el correo UTE (Outlook web) con el texto listo, más «Copiar texto».
@@ -1992,6 +2385,7 @@ const clase=c=>{const n=all.indexOf(c),pv=all[n-1],nx=all[n+1];if(cerrada(c.sesi
 </div></section>`;return `<section class="view band cls" id="v-${c.id}" hidden><div class="wrap">
 <p class="note" style="margin-bottom:14px"><a href="${idxHref()}">Índice</a> · ${esc(semDe(c).titulo)}</p>
 <div class="chead"><div class="num">${c.sesion}</div><div><div class="meta"><span><b>Ruta ${c.sesion}</b></span>${dada(c.sesion)?'<span class="dada">Ya dada en clase · repaso</span>':`<span><b>${esc(fechaDe(c))}</b></span>`}<span><b>${esc(c.producto)}</b></span><span>${esc(c.base)}</span></div><h2>${esc(c.titulo)}</h2></div></div>
+${(l=>l?(l.rutas[0]===c.sesion&&!B.semanaPagina?lecHTML(l,false):lecHTML(l,true)):'')(lecDe(c.sesion))}
 <div class="sec"><h3 class="sh"><span>1</span>Qué es y de qué se trata</h3><div class="cols"><div><p class="lead">${esc(c.intro)}</p><p class="brief"><b>El encargo de esta ruta</b>${esc(c.encargo)}</p></div><div><h3>Lecturas, tutoriales y referencias</h3><ul class="refs">${c.refs.map(r=>`<li><a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a><br><span>${esc(r[2])}</span></li>`).join('')}</ul></div></div>
 ${(c.demos||[]).map((d,i)=>demo(c,d,i)).join('')}</div>
 <div class="sec"><h3 class="sh"><span>2</span>Herramientas y habilidades</h3><div class="cols"><div><h3>Herramientas que vas a usar</h3>${list(c.herramientas)}</div><div><h3>Habilidades que vas a desarrollar</h3>${list(c.habilidades)}</div></div></div>
@@ -2044,7 +2438,7 @@ let vu=0,out='';for(let w=1;w<=Math.ceil(B.mapa.length/2);w++){const ns=[2*w-1,2
 const todas=ns.every(n=>dada(n)),hoyS=ns.some(n=>!dada(n)&&!cerrada(n));out+=`<h3 class="semana" id="semana-${w}">Semana ${w} <span class="note">· ${todas?'ya dada en clase':esc(semTxt(w))}</span></h3><div class="cards">${ns.map(tarj).join('')}</div>`}
 return `<section class="band cls" id="mapa"><div class="wrap"><h2>Las rutas, semana por semana</h2><p class="note">Cada semana trae dos rutas: lunes (3 h) y martes (2 h). El número de cada ruta es el de su sesión en el sílabo.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>${out}</div></section>\n`};
 const NV=APP&&APP.modo==='indice'?nivelesHTML():null;
-$('indice').innerHTML=isEval?EVAL.html():isEnt?entregasHTML():(APP?(NV?NV.html:'')+entBloque()+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2><p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
+$('indice').innerHTML=isEval?EVAL.html():isEnt?entregasHTML():(APP?(NV?NV.html:'')+entBloque()+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2>${B.semanaPagina?[...new Set(all.map(c=>lecDe(c.sesion)).filter(Boolean))].map(l=>lecHTML(l,false,true)).join('')+NOTA_LEC:''}<p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
 ${B.semanas.map(s=>`<h3 style="margin-top:30px">${esc(s.titulo)} <span class="note">· ${esc(s.fecha)}</span></h3><div class="cards">${s.clases.map(c=>cerrada(c.sesion)?`<a class="card cerrada" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))}</p><span class="abre">${LK}${esc(abreTxt(c.sesion))}</span></div></a>`:dada(c.sesion)?`<div class="card pasada"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><h3 style="margin-top:6px"><span class="dada">Ya dada en clase</span></h3><p style="margin:4px 0 8px"><a class="repasar" href="${rutaHref(c.sesion)}">Quiero repasar →</a></p></div></div>`:`<a class="card" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><p style="margin-bottom:6px">${esc(c.encargo)}</p><span class="go">Abrir la ruta →</span></div></a>`).join('')}</div>`).join('')}</div></section>
 <section class="band cls" id="mapa"><div class="wrap"><h2>Mapa del sílabo: las 32 sesiones</h2><p class="note">${B.semanaPagina?`Esta página trae la semana ${B.semanaPagina}. Las demás sesiones están en la página de su semana.`:ids.size>=B.mapa.length?'Cada sesión tiene su ruta: haz clic para abrirla.':'Las sesiones con ruta se abren con un clic. Las demás están en preparación y se irán sumando a esta misma página.'}</p>
 ${B.unidades.map(u=>`<h3 style="margin-top:26px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><p class="note">${esc(u.d)}</p><div class="mapa">${B.mapa.filter(m=>m[1]===u.n).map(m=>{const on=ids.has(m[0]);const lk=on&&cerrada(m[0]),pa=on&&dada(m[0]);const inner=`<span class="mn">${m[0]}</span><span class="mt">${esc(m[2])}</span><span class="ms">${esc(F[m[0]]?diaTxt(F[m[0]]):semDia(m[0]))}</span><span>${ia(m[3])}</span><span class="mg">${lk?LK+esc(abreTxt(m[0])):pa?REPASO(m[0]):on?'Abrir la ruta →':B.semanaPagina?'En la página de su semana':'En preparación'}</span>`;return lk?`<a class="ses on cerrada" href="${rutaHref(m[0])}">${inner}</a>`:pa?`<div class="ses on pasada">${inner}</div>`:on?`<a class="ses on" href="${rutaHref(m[0])}">${inner}</a>`:`<div class="ses">${inner}</div>`}).join('')}</div>`).join('')}</div></section>`)+`
