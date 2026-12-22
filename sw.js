@@ -1,9 +1,10 @@
 /* Rutas de Imagen Digital: guarda todas las páginas para usarlas sin conexión.
    Si cambias el contenido, sube el número de VERSION para que los teléfonos descarguen lo nuevo. */
-const VERSION = 'rutas-id-v10';
+const VERSION = 'rutas-id-v11';
 const ARCHIVOS = [
   "./",
   "./index.html",
+  "./entregas.html",
   "./ruta-01.html",
   "./ruta-02.html",
   "./ruta-03.html",
