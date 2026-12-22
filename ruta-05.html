@@ -138,6 +138,11 @@ nav a.off{border-style:dashed;color:var(--mut)}
 .repasar.abrir{color:var(--ink);border-color:var(--ink)}.repasar.abrir:hover,.repasar.abrir:focus-visible{background:var(--ink);color:#0b0b0b}
 .subir{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--acc)}
 .subir:hover,.subir:focus-visible{background:#0b0b0b;color:var(--acc)}
+.subir.off{background:transparent;color:var(--mut);border:2px dashed var(--mut);cursor:default}
+.entregas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.entrega{border:2px solid var(--line);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.entrega.off{border-style:dashed;border-color:#555;color:var(--mut)}
+.entrega h4{margin:0;font-size:17px}
 .repasar:hover,.repasar:focus-visible{background:#ff9a1f;color:#0b0b0b}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1520,24 +1525,28 @@ BITACORA.fechas = {
   29: '2027-01-25', 30: '2027-01-26',  // semana 15
   31: '2027-02-01', 32: '2027-02-02'   // semana 16
 };
-// ===== TAREAS DE MOODLE POR RUTA (solo la app) =====
+// ===== TAREAS DE MOODLE (solo la app) =====
 // Aula Virtual UTE, curso 2026-2 Diseño de Imagen Asistido por Computadora (BASI-00012-A).
-// Cada ruta muestra el botón «Subir entrega en Moodle →» con el enlace de su tarea.
-// Leído el 22 dic 2026 de la lista de tareas del curso. Para cambiar un enlace, edítalo aquí y vuelve a armar la app.
-(()=>{const T={
-  e1:["Entrega 1 · Fundamentos de imagen digital","https://lms.ute.edu.ec/mod/assign/view.php?id=1913918"],
-  e2:["Entrega 2 · Corrección y retoque","https://lms.ute.edu.ec/mod/assign/view.php?id=1923528"],
-  e3:["Entrega 3 · Montaje coherente","https://lms.ute.edu.ec/mod/assign/view.php?id=1923535"],
-  n1:["Nota 1 · Examen de imagen compuesta","https://lms.ute.edu.ec/mod/assign/view.php?id=1923542"],
-  bi:["Bitácora de retroalimentación · sin nota","https://lms.ute.edu.ec/mod/assign/view.php?id=1923543"],
-  e4:["Entrega 4 · Una idea, una imagen","https://lms.ute.edu.ec/mod/assign/view.php?id=1923546"],
-  e5:["Entrega 5 · Sistema editorial","https://lms.ute.edu.ec/mod/assign/view.php?id=1923553"],
-  e6:["Entrega 6 · Brief integrador","https://lms.ute.edu.ec/mod/assign/view.php?id=1923558"],
-  n2:["Nota 2 · Examen de avance integrador","https://lms.ute.edu.ec/mod/assign/view.php?id=1923561"],
-  n3:["Nota 3 · Proyecto final y defensa","https://lms.ute.edu.ec/mod/assign/view.php?id=1923564"]};
-const R={1:'e1',2:'e1',3:'e1',4:'e2',5:'e2',6:'e2',7:'e2',8:'e2',9:'e2',10:'e3',11:'e3',12:'e3',13:'e3',14:'e3',15:'n1',16:'bi',
-17:'e4',18:'e4',19:'e4',20:'e4',21:'e4',22:'e4',23:'e5',24:'e5',25:'e5',26:'e5',27:'e5',28:'e6',29:'n2',30:'bi',31:'n3',32:'n3'};
-BITACORA.moodle={};for(const n in R)BITACORA.moodle[n]=T[R[n]];})();
+// Leído el 22 dic 2026 de la lista de tareas del curso. En Moodle ninguna tarea tiene fecha de entrega:
+// las fechas las fijó el profesor (22 dic): al final de la última sesión del tema, a las 23:59 (Ecuador). Pueden flexibilizarse en clase.
+// ENTREGAS: una fila por entrega, en el orden del inicio de la app (agrupado por unidad).
+//   rutas: rutas que reúne la tarea. Se habilita a las 00:00 (Ecuador) del día de la clase de su primera ruta.
+//   vence: fecha y hora límite 'AAAA-MM-DDTHH:MM' (hora de Ecuador). null = sin fecha: queda abierta.
+// Para cambiar un enlace o poner una fecha, edítalo aquí y vuelve a armar la app.
+(()=>{const M='https://lms.ute.edu.ec/mod/assign/view.php?id=';
+BITACORA.entregas=[
+  {u:1,nombre:"Entrega 1 · Fundamentos de imagen digital",url:M+"1913918",rutas:[1,2,3],vence:"2026-10-12T23:59"},
+  {u:2,nombre:"Entrega 2 · Corrección y retoque",url:M+"1923528",rutas:[4,5,6,7,8,9],vence:"2026-11-02T23:59"},
+  {u:3,nombre:"Entrega 3 · Montaje coherente",url:M+"1923535",rutas:[10,11,12,13,14],vence:"2026-11-17T23:59"},
+  {u:3,nombre:"Nota 1 · Examen de imagen compuesta",url:M+"1923542",rutas:[15],vence:"2026-11-23T23:59"},
+  {u:3,nombre:"Bitácora de retroalimentación · sin nota",url:M+"1923543",rutas:[16],vence:"2026-11-24T23:59"},
+  {u:4,nombre:"Entrega 4 · Una idea, una imagen",url:M+"1923546",rutas:[17,18,19,20,21,22],vence:"2026-12-15T23:59"},
+  {u:5,nombre:"Entrega 5 · Sistema editorial",url:M+"1923553",rutas:[23,24,25,26,27],vence:"2027-01-18T23:59"},
+  {u:6,nombre:"Entrega 6 · Brief integrador",url:M+"1923558",rutas:[28],vence:"2027-01-19T23:59"},
+  {u:6,nombre:"Nota 2 · Examen de avance integrador",url:M+"1923561",rutas:[29],vence:"2027-01-25T23:59"},
+  {u:6,nombre:"Bitácora de retroalimentación · sin nota",url:M+"1923543",rutas:[30],vence:"2027-01-26T23:59"},
+  {u:6,nombre:"Nota 3 · Proyecto final y defensa",url:M+"1923564",rutas:[31,32],vence:"2027-02-02T23:59"}];
+BITACORA.moodle={};BITACORA.entregas.forEach((e,i)=>e.rutas.forEach(n=>BITACORA.moodle[n]=i));})();
 
 BITACORA.app={modo:'ruta',n:5};
 
@@ -1569,6 +1578,14 @@ const diaTxt=d=>{const t=new Date(d+'T12:00:00Z');return `${DIAS[t.getUTCDay()]}
 const abreTxt=n=>'Se abre el '+diaTxt(abreDe(n));
 const fechaDe=c=>F[c.sesion]?diaTxt(F[c.sesion]).replace(/^./,x=>x.toUpperCase())+' · '+c.fecha.replace(/^Semana \d+ · [^·]+· /,''):c.fecha;
 const LK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
+const AHORA=new Date(Date.now()-5*36e5).toISOString().slice(0,16);
+const ENT=(APP&&B.entregas)||[];
+const entIni=e=>F[e.rutas[0]]||null;
+const entEstado=e=>e.vence&&AHORA>=e.vence?'cerrada':entIni(e)&&AHORA.slice(0,10)<entIni(e)?'antes':'abierta';
+const venceTxt=e=>{if(!e.vence)return '';const t=new Date(e.vence.slice(0,10)+'T12:00:00Z');return `${['dom','lun','mar','mié','jue','vie','sáb'][t.getUTCDay()]} ${t.getUTCDate()} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][t.getUTCMonth()]}`};
+const entBoton=e=>{const st=entEstado(e);return st==='abierta'?`<a class="subir" href="${esc(e.url)}" target="_blank" rel="noopener">Subir entrega en Moodle →</a><p class="note" style="margin:6px 0 0">${e.vence?'Entrega: '+esc(venceTxt(e))+', hasta las 23:59 · ':''}entra con tu usuario de la UTE</p>`:st==='antes'?`<span class="subir off">${LK}Se habilita el ${esc(diaTxt(entIni(e)))}</span>${e.vence?`<p class="note" style="margin:6px 0 0">Entrega: ${esc(venceTxt(e))}</p>`:''}`:`<span class="subir off">Entrega cerrada</span><p class="note" style="margin:6px 0 0">Entrega: ${esc(venceTxt(e))}</p>`};
+const rutasTxt=r=>r.length===1?'Ruta '+r[0]:r.length===2?`Rutas ${r[0]} y ${r[1]}`:`Rutas ${r[0]} a ${r[r.length-1]}`;
+const entregasHTML=()=>!ENT.length?'':`<section class="band cls" id="entregas"><div class="wrap"><h2>Entregas</h2><p class="note" style="max-width:70ch">Aquí están todas las tareas de Moodle, por unidad. Cada una se habilita el día de la clase de su primera ruta y se cierra a las 23:59 de su fecha de entrega. Las fechas pueden flexibilizarse en clase. El botón también está dentro de cada ruta, en «Se entrega en Moodle».</p>${B.unidades.map(u=>{const es=ENT.filter(e=>e.u===u.n);return es.length?`<h3 style="margin:22px 0 8px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><div class="entregas">${es.map(e=>`<div class="entrega${entEstado(e)==='abierta'?'':' off'}"><h4>${esc(e.nombre)}</h4><p class="note" style="margin:0">${esc(rutasTxt(e.rutas))}</p><div>${entBoton(e)}</div></div>`).join('')}</div>`:''}).join('')}</div></section>\n`;
 const REPASO=n=>`<span class="dada" style="font-size:16px">Ya dada en clase</span> <a class="repasar" style="font-size:16px" href="${rutaHref(n)}">Quiero repasar →</a>`;
 const ids=new Set(all.map(c=>c.sesion));
 $('nav').innerHTML=(APP&&APP.modo==='ruta'?[[idxHref(),'Índice'],...vis.map(c=>['#'+c.id,`Ruta ${c.sesion} · ${c.titulo}`]),[idxHref('atajos'),B.atajos.titulo]]:[['#portada','Índice'],...all.map(c=>[rutaHref(c.sesion),`Ruta ${c.sesion}`,cerrada(c.sesion)]),['#atajos',B.atajos.titulo]]).map(n=>`<a href="${esc(n[0])}"${n[2]?' class="off"':''}>${n[2]?LK:''}${esc(n[1])}</a>`).join('');
@@ -1776,7 +1793,7 @@ ${(c.demos||[]).map((d,i)=>demo(c,d,i)).join('')}</div>
 <div class="cols" style="margin-top:24px">
 <div><div class="open"><span class="t">${esc(c.abierto.t)}</span><p>${esc(c.abierto.d)}</p><h3 style="font-size:16px">Variantes para explorar</h3>${list(c.abierto.explora)}</div>
 <div class="auto"><span class="t">Trabajo autónomo</span><p style="margin:0">${esc(c.autonomo)}</p></div></div>
-<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${APP&&B.moodle&&B.moodle[c.sesion]?`<p style="margin:10px 0 0"><a class="subir" href="${esc(B.moodle[c.sesion][1])}" target="_blank" rel="noopener">Subir entrega en Moodle →</a></p><p class="note" style="margin:6px 0 0">${esc(B.moodle[c.sesion][0])} · entra con tu usuario de la UTE</p>`:''}</div></div></div>
+<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${APP&&B.moodle&&B.moodle[c.sesion]!=null?`<p class="note" style="margin:10px 0 6px">En Moodle: ${esc(ENT[B.moodle[c.sesion]].nombre)}</p>${entBoton(ENT[B.moodle[c.sesion]])}`:''}</div></div></div>
 <div class="sec"><h3 class="sh"><span>4</span>Resultados esperados</h3><div class="box"><h3>Lo que debes poder mostrar al terminar</h3>${list(c.resultados,'must')}<p class="crit" style="margin:12px 0 0">${esc(c.criterio)}</p></div></div>
 <div class="pn">${pv?`<a href="${rutaHref(pv.sesion)}">← Ruta ${pv.sesion}: ${esc(pv.titulo)}</a>`:`<a href="${idxHref()}">← Índice</a>`}${nx?`<a href="${rutaHref(nx.sesion)}">Ruta ${nx.sesion}: ${esc(nx.titulo)} →</a>`:`<a href="${idxHref()}">Volver al índice</a>`}</div>
 </div></section>`};
@@ -1820,7 +1837,7 @@ let vu=0,out='';for(let w=1;w<=Math.ceil(B.mapa.length/2);w++){const ns=[2*w-1,2
 const todas=ns.every(n=>dada(n)),hoyS=ns.some(n=>!dada(n)&&!cerrada(n));out+=`<h3 class="semana" id="semana-${w}">Semana ${w} <span class="note">· ${todas?'ya dada en clase':esc(semTxt(w))}</span></h3><div class="cards">${ns.map(tarj).join('')}</div>`}
 return `<section class="band cls" id="mapa"><div class="wrap"><h2>Las rutas, semana por semana</h2><p class="note">Cada semana trae dos rutas: lunes (3 h) y martes (2 h). El número de cada ruta es el de su sesión en el sílabo.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>${out}</div></section>\n`};
 const NV=APP?nivelesHTML():null;
-$('indice').innerHTML=(APP?NV.html+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2><p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
+$('indice').innerHTML=(APP?NV.html+entregasHTML()+calHTML():`<section class="band cls"><div class="wrap"><h2>${B.semanaPagina?'Rutas de esta semana':'Rutas publicadas'}</h2><p class="note">El número de cada ruta es el de su sesión en el sílabo: lunes (3 h) y martes (2 h). Las semanas siguen el orden del sílabo y se ajustan en clase si el calendario se corre.${Object.values(F).some(Boolean)?' Cada ruta se abre sola a las 00:00 (hora de Ecuador), así siempre tienes abiertas las rutas de las dos próximas clases. Las rutas ya dadas quedan para repasar.':''}</p>
 ${B.semanas.map(s=>`<h3 style="margin-top:30px">${esc(s.titulo)} <span class="note">· ${esc(s.fecha)}</span></h3><div class="cards">${s.clases.map(c=>cerrada(c.sesion)?`<a class="card cerrada" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))}</p><span class="abre">${LK}${esc(abreTxt(c.sesion))}</span></div></a>`:dada(c.sesion)?`<div class="card pasada"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><h3 style="margin-top:6px"><span class="dada">Ya dada en clase</span></h3><p style="margin:4px 0 8px"><a class="repasar" href="${rutaHref(c.sesion)}">Quiero repasar →</a></p></div></div>`:`<a class="card" href="${rutaHref(c.sesion)}"><div class="num">${c.sesion}</div><div><h3>${esc(c.titulo)}</h3><p class="note" style="margin-bottom:6px">${esc(fechaDe(c))} · ${esc(c.producto)}</p><p style="margin-bottom:6px">${esc(c.encargo)}</p><span class="go">Abrir la ruta →</span></div></a>`).join('')}</div>`).join('')}</div></section>
 <section class="band cls" id="mapa"><div class="wrap"><h2>Mapa del sílabo: las 32 sesiones</h2><p class="note">${B.semanaPagina?`Esta página trae la semana ${B.semanaPagina}. Las demás sesiones están en la página de su semana.`:ids.size>=B.mapa.length?'Cada sesión tiene su ruta: haz clic para abrirla.':'Las sesiones con ruta se abren con un clic. Las demás están en preparación y se irán sumando a esta misma página.'}</p>
 ${B.unidades.map(u=>`<h3 style="margin-top:26px"><span style="color:var(--acc)">Unidad ${u.n}</span> · ${esc(u.t)}</h3><p class="note">${esc(u.d)}</p><div class="mapa">${B.mapa.filter(m=>m[1]===u.n).map(m=>{const on=ids.has(m[0]);const lk=on&&cerrada(m[0]),pa=on&&dada(m[0]);const inner=`<span class="mn">${m[0]}</span><span class="mt">${esc(m[2])}</span><span class="ms">${esc(F[m[0]]?diaTxt(F[m[0]]):semDia(m[0]))}</span><span>${ia(m[3])}</span><span class="mg">${lk?LK+esc(abreTxt(m[0])):pa?REPASO(m[0]):on?'Abrir la ruta →':B.semanaPagina?'En la página de su semana':'En preparación'}</span>`;return lk?`<a class="ses on cerrada" href="${rutaHref(m[0])}">${inner}</a>`:pa?`<div class="ses on pasada">${inner}</div>`:on?`<a class="ses on" href="${rutaHref(m[0])}">${inner}</a>`:`<div class="ses">${inner}</div>`}).join('')}</div>`).join('')}</div></section>`)+`
