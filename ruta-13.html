@@ -136,6 +136,8 @@ nav a.off{border-style:dashed;color:var(--mut)}
 .sw-d{background:#8a8a8a}.sw-a{background:var(--ink)}.sw-c{border:2px dashed var(--yel)}.sw-s{background:var(--acc)}
 .npanel{margin-top:14px;padding-top:14px;border-top:2px solid #333;min-height:150px}
 .repasar.abrir{color:var(--ink);border-color:var(--ink)}.repasar.abrir:hover,.repasar.abrir:focus-visible{background:var(--ink);color:#0b0b0b}
+.subir{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;border:2px solid var(--acc)}
+.subir:hover,.subir:focus-visible{background:#0b0b0b;color:var(--acc)}
 .repasar:hover,.repasar:focus-visible{background:#ff9a1f;color:#0b0b0b}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1518,6 +1520,24 @@ BITACORA.fechas = {
   29: '2027-01-25', 30: '2027-01-26',  // semana 15
   31: '2027-02-01', 32: '2027-02-02'   // semana 16
 };
+// ===== TAREAS DE MOODLE POR RUTA (solo la app) =====
+// Aula Virtual UTE, curso 2026-2 Diseño de Imagen Asistido por Computadora (BASI-00012-A).
+// Cada ruta muestra el botón «Subir entrega en Moodle →» con el enlace de su tarea.
+// Leído el 22 dic 2026 de la lista de tareas del curso. Para cambiar un enlace, edítalo aquí y vuelve a armar la app.
+(()=>{const T={
+  e1:["Entrega 1 · Fundamentos de imagen digital","https://lms.ute.edu.ec/mod/assign/view.php?id=1913918"],
+  e2:["Entrega 2 · Corrección y retoque","https://lms.ute.edu.ec/mod/assign/view.php?id=1923528"],
+  e3:["Entrega 3 · Montaje coherente","https://lms.ute.edu.ec/mod/assign/view.php?id=1923535"],
+  n1:["Nota 1 · Examen de imagen compuesta","https://lms.ute.edu.ec/mod/assign/view.php?id=1923542"],
+  bi:["Bitácora de retroalimentación · sin nota","https://lms.ute.edu.ec/mod/assign/view.php?id=1923543"],
+  e4:["Entrega 4 · Una idea, una imagen","https://lms.ute.edu.ec/mod/assign/view.php?id=1923546"],
+  e5:["Entrega 5 · Sistema editorial","https://lms.ute.edu.ec/mod/assign/view.php?id=1923553"],
+  e6:["Entrega 6 · Brief integrador","https://lms.ute.edu.ec/mod/assign/view.php?id=1923558"],
+  n2:["Nota 2 · Examen de avance integrador","https://lms.ute.edu.ec/mod/assign/view.php?id=1923561"],
+  n3:["Nota 3 · Proyecto final y defensa","https://lms.ute.edu.ec/mod/assign/view.php?id=1923564"]};
+const R={1:'e1',2:'e1',3:'e1',4:'e2',5:'e2',6:'e2',7:'e2',8:'e2',9:'e2',10:'e3',11:'e3',12:'e3',13:'e3',14:'e3',15:'n1',16:'bi',
+17:'e4',18:'e4',19:'e4',20:'e4',21:'e4',22:'e4',23:'e5',24:'e5',25:'e5',26:'e5',27:'e5',28:'e6',29:'n2',30:'bi',31:'n3',32:'n3'};
+BITACORA.moodle={};for(const n in R)BITACORA.moodle[n]=T[R[n]];})();
 
 BITACORA.app={modo:'ruta',n:13};
 
@@ -1756,7 +1776,7 @@ ${(c.demos||[]).map((d,i)=>demo(c,d,i)).join('')}</div>
 <div class="cols" style="margin-top:24px">
 <div><div class="open"><span class="t">${esc(c.abierto.t)}</span><p>${esc(c.abierto.d)}</p><h3 style="font-size:16px">Variantes para explorar</h3>${list(c.abierto.explora)}</div>
 <div class="auto"><span class="t">Trabajo autónomo</span><p style="margin:0">${esc(c.autonomo)}</p></div></div>
-<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}</div></div></div>
+<div><h3>Uso de IA</h3>${c.ia.map(x=>`<p style="margin-bottom:8px"><b>${esc(x[0])}</b><br>${ia(x[1])}<br>${esc(x[2])}</p>`).join('')}<h3 style="margin-top:18px">Se entrega en Moodle</h3>${list(c.moodle)}${APP&&B.moodle&&B.moodle[c.sesion]?`<p style="margin:10px 0 0"><a class="subir" href="${esc(B.moodle[c.sesion][1])}" target="_blank" rel="noopener">Subir entrega en Moodle →</a></p><p class="note" style="margin:6px 0 0">${esc(B.moodle[c.sesion][0])} · entra con tu usuario de la UTE</p>`:''}</div></div></div>
 <div class="sec"><h3 class="sh"><span>4</span>Resultados esperados</h3><div class="box"><h3>Lo que debes poder mostrar al terminar</h3>${list(c.resultados,'must')}<p class="crit" style="margin:12px 0 0">${esc(c.criterio)}</p></div></div>
 <div class="pn">${pv?`<a href="${rutaHref(pv.sesion)}">← Ruta ${pv.sesion}: ${esc(pv.titulo)}</a>`:`<a href="${idxHref()}">← Índice</a>`}${nx?`<a href="${rutaHref(nx.sesion)}">Ruta ${nx.sesion}: ${esc(nx.titulo)} →</a>`:`<a href="${idxHref()}">Volver al índice</a>`}</div>
 </div></section>`};
