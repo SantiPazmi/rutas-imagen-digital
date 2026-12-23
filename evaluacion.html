@@ -113,6 +113,7 @@ footer{border-top:10px solid var(--ink)}
 .solf input,.solf textarea{width:100%;min-height:48px;padding:10px 14px;background:var(--soft);color:var(--ink);border:2px solid var(--mut);font:inherit;font-size:16px;font-weight:400;box-sizing:border-box}
 .solf textarea{min-height:96px;resize:vertical}
 .solf input:focus,.solf textarea:focus{outline:none;border-color:var(--acc)}
+.comp{border:2px solid var(--acc);padding:14px}.comp-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:14px}.comp-dl dt{color:var(--mut);font-weight:700}.comp-dl dd{margin:0;overflow-wrap:anywhere}
 .sol .abrir{font:inherit;font-weight:800;cursor:pointer}
 .ev-chk{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
 .ev-chk span{border:2px solid var(--mut);padding:8px 12px;font-weight:800}
@@ -2594,6 +2595,32 @@ const uid=()=>(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID
 const subeArchivo=(f,fila)=>{const ext=(f.type==='application/pdf'?'pdf':(f.type.split('/')[1]||'img')).replace(/[^a-z0-9]/g,'');const ruta=`${CARPETA}/${new Date().toISOString().slice(0,7)}/${uid()}.${ext}`;
   return fetch(`${API()}/storage/v1/object/${BUCKET}/${ruta}`,{method:'POST',headers:HDR(f.type),body:f}).then(r=>{if(!r.ok)throw new Error('archivo');return ruta})};
 const inscrito=fila=>fetch(`${API()}/rest/v1/rpc/esta_inscrito`,{method:'POST',headers:HDR('application/json'),body:JSON.stringify({p_asignatura:fila.asignatura,p_correo:fila.correo})}).then(r=>r.ok?r.json():true).then(v=>{if(v===false)throw new Error('inscrito')},e=>{if(e&&e.message==='inscrito')throw e});
+/* Comprobante de solicitud (número RD-XXXXXXXX igual a la columna «comprobante» de la base) con PDF A4 hecho en el teléfono, sin librerías ni red. Tomado de rutas-docente. */
+const uuid4=()=>(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+const COMP=(()=>{const numero=id=>'RD-'+String(id).replace(/-/g,'').slice(0,8).toUpperCase();const NT={tutoria:'Tutoría',atrasada:'Entrega atrasada',carga:'Problema para cargar un trabajo'};
+const datos=(fila,cuando)=>{const f=cuando.toLocaleString('es-EC',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ const d=[['Comprobante N.º',numero(fila.id)],['Fecha y hora',f],['Tipo',NT[fila.tipo]||fila.tipo],['Asignatura',fila.asignatura],['Ruta',fila.ruta?'Ruta '+fila.ruta:'Sin ruta'],['Estudiante',fila.nombre],['Correo UTE',fila.correo]];
+ if(fila.tipo==='tutoria'&&fila.tema)d.push(['Tema',fila.tema]);if(fila.entrega)d.push(['Entrega',fila.entrega]);
+ if(fila.mensaje)d.push([fila.tipo==='atrasada'?'Motivo':fila.tipo==='tutoria'?'Inquietud o pregunta':'Detalle',fila.mensaje]);
+ if(fila.tipo==='atrasada')d.push(['Certificado',fila.adjunto?'Adjuntado (lo ve solo el profesor)':'No adjuntado']);return d};
+const pdf=(titulo,dat,nota)=>{const W={0x2013:0x96,0x2014:0x97,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
+ const win=s=>[...String(s).normalize('NFC')].map(ch=>{const c=ch.codePointAt(0);return String.fromCharCode(c<0x80||(c>=0xA0&&c<=0xFF)?c:W[c]||0x3F)}).join('');
+ const lit=s=>'('+win(s).replace(/[\\()]/g,m=>'\\'+m).replace(/[\r\n\t]/g,' ')+')';
+ const parte=(s,tam,ancho)=>{const max=Math.floor(ancho/(tam*0.52)),out=[];for(const par of String(s).split(/\n+/)){let l='';for(const w of par.split(/\s+/)){if((l+' '+w).trim().length>max&&l){out.push(l);l=w}else l=(l+' '+w).trim()}if(l)out.push(l)}return out.length?out:['']};
+ let y=842,c='';const txt=(x,yy,s,tam,neg,col)=>{c+=`${col||'0.14 0.22 0.27'} rg BT /${neg?'F2':'F1'} ${tam} Tf ${x} ${yy} Td ${lit(s)} Tj ET\n`};
+ c+='0 0.369 0.624 rg 0 790 595 52 re f\n';txt(40,810,'UNIVERSIDAD UTE  |  DISEÑO GRÁFICO',12,true,'1 1 1');
+ y=750;txt(40,y,titulo,20,true,'0.09 0.23 0.31');y-=30;
+ for(const [k,v] of dat){const ls=parte(v,11,340);if(y-ls.length*15<90)break;txt(40,y,k,10,true,'0.29 0.36 0.4');ls.forEach((l,i)=>txt(210,y-i*15,l,11,i===0&&k==='Comprobante N.º'));y-=Math.max(1,ls.length)*15+8;c+=`0.85 0.88 0.9 RG 0.5 w 40 ${y+4} m 555 ${y+4} l S\n`;y-=6}
+ y-=10;for(const l of parte(nota,9,515)){txt(40,y,l,9,false,'0.29 0.36 0.4');y-=13}
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',`<< /Length ${c.length} >>\nstream\n${c}endstream`];
+ let s='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const pos=[];objs.forEach((o,i)=>{pos.push(s.length);s+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const xref=s.length;s+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+pos.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('');s+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ return new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'})};
+const NOTA='Este comprobante confirma que tu solicitud llegó a la bandeja del profesor. No es una aprobación: el profesor la revisa y te responde. Guárdalo por si necesitas el número.';
+const descargar=(fila,cuando)=>{const b=pdf((/^PRUEBA\b/.test(fila.nombre||'')?'PRUEBA · ':'')+'Comprobante de solicitud',datos(fila,cuando),NOTA);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Comprobante ${numero(fila.id)}.pdf`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},6e4)};
+const html=(fila,cuando)=>`<div class="comp" role="status"><h4 style="margin:0 0 6px">Listo, tu solicitud llegó</h4><p class="note" style="margin:0 0 8px">El profesor la ve en su bandeja de ${esc(fila.asignatura)}${fila.ruta?', en la Ruta '+fila.ruta:''}. Guarda tu comprobante.</p><dl class="comp-dl">${datos(fila,cuando).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><button type="button" class="subir comp-pdf">Descargar comprobante (PDF)</button></div>`;
+return {numero,datos,pdf,descargar,html}})();
+if(typeof window!=='undefined')window.SF_COMPROBANTE=COMP;
 const enviaSolicitud=(fila,arch)=>{if(!SOL)return Promise.reject(new Error('apagado'));return inscrito(fila).then(()=>arch?subeArchivo(arch,fila):null).then(ruta=>{if(ruta)fila.adjunto=ruta;
   return fetch(`${API()}/rest/v1/solicitudes`,{method:'POST',headers:Object.assign(HDR('application/json'),{Prefer:'return=minimal'}),body:JSON.stringify(fila)})}).then(r=>{if(r.status===401||r.status===403)throw new Error('inscrito');if(!r.ok)throw new Error('tabla');return fila})};
 if(document.addEventListener){
@@ -2606,10 +2633,10 @@ const msg=f.querySelector('.solmsg'),btn=f.querySelector('button[type=submit]');
 if(v.nombre.trim().length<3){msg.textContent='Escribe tus apellidos y nombres.';return}if(!/^[^@\s]+@ute\.edu\.ec$/i.test(v.correo.trim())){msg.textContent='Usa tu correo institucional, terminado en @ute.edu.ec.';return}
 const arch=f.elements.archivo&&f.elements.archivo.files&&f.elements.archivo.files[0];
 if(f.elements.archivo){if(!arch){msg.textContent='Sube la justificación (foto o PDF).';return}if(arch.size>MAXMB*1048576){msg.textContent=`El archivo pesa más de ${MAXMB} MB.`;return}if(!TIPOS_ARCH.includes(arch.type)){msg.textContent='Solo se aceptan fotos JPG o PNG, o PDF.';return}}
-guardaDatos({nombre:v.nombre.trim(),correo:v.correo.trim()});const fila=solFila(JSON.parse(f.dataset.meta),v);
+guardaDatos({nombre:v.nombre.trim(),correo:v.correo.trim()});const fila=solFila(JSON.parse(f.dataset.meta),v);fila.id=uuid4();const prev=f.querySelector('.comp');if(prev)prev.remove();
 if(!SOL){msg.textContent='El envío de solicitudes todavía no está activo. Avísale al profesor en clase.';return}
 btn.disabled=true;msg.textContent='Enviando…';
-enviaSolicitud(fila,arch).then(()=>{msg.textContent='✓ Solicitud enviada. El profesor la verá en su app.';f.dataset.enviado='1';if(f.elements.texto)f.elements.texto.value='';if(f.elements.pregunta)f.elements.pregunta.value='';if(f.elements.archivo)f.elements.archivo.value=''},err=>{msg.textContent=err.message==='inscrito'?`Tu correo no aparece en la lista de ${ASIG}. Usa el mismo correo UTE de Moodle o avísale al profesor.`:err.message==='archivo'?'No se pudo subir el archivo. Revisa tu conexión e inténtalo otra vez.':'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'}).then(()=>{btn.disabled=false})})}
+enviaSolicitud(fila,arch).then(()=>{msg.textContent='✓ Solicitud enviada. El profesor la verá en su app.';const cu=new Date();msg.insertAdjacentHTML('afterend',COMP.html(fila,cu));const cb=f.querySelector('.comp-pdf');if(cb)cb.addEventListener('click',()=>COMP.descargar(fila,cu));f.dataset.enviado='1';if(f.elements.texto)f.elements.texto.value='';if(f.elements.pregunta)f.elements.pregunta.value='';if(f.elements.archivo)f.elements.archivo.value=''},err=>{msg.textContent=err.message==='inscrito'?`Tu correo no aparece en la lista de ${ASIG}. Usa el mismo correo UTE de Moodle o avísale al profesor.`:err.message==='archivo'?'No se pudo subir el archivo. Revisa tu conexión e inténtalo otra vez.':'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'}).then(()=>{btn.disabled=false})})}
 document.querySelectorAll('.btns[data-for]').forEach(grp=>grp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(grp.dataset.for).dataset.mode=b.dataset.mode;grp.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const t0=performance.now();
